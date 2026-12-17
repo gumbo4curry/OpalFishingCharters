@@ -9,7 +9,9 @@ It's drawn live by code in the browser, so there's no video file to download.
 |---|---|
 | `reel.js` | All the drawing and animation code. **Edit this one.** |
 | `preview.html` | Opens the reel by itself, full screen. Good for checking changes. |
-| `inline.py` | Copies `reel.js` into `index.html`. Run `python3 trip-reel/inline.py` after every edit. |
+| `inline.py` | Copies `reel.js` and the plates into `index.html`. Run `python3 trip-reel/inline.py` after every edit. |
+| `plates/*.jpg` | The four pencil background drawings, one per shot. |
+| `plates/pencil.py` | Turns any picture into a matching gray pencil sketch. |
 
 Why the copy step? `index.html` is shared as one self-contained file (even its photos are embedded),
 so the reel's code has to live inside it too. Keeping the code in `reel.js` makes it easier to read and edit.
@@ -24,6 +26,23 @@ so the reel's code has to live inside it too. Keeping the code in `reel.js` make
 | 7.5–10s | 90–119 | Camera flash: the catch held up, back ashore |
 
 To change timing, edit the `SHOTS` list near the top of `reel.js`.
+
+## Version 2: hybrid pencil plates
+
+Each shot now sits on a detailed pencil drawing (a *plate*, the film word for a background shot).
+The four plates were made with Gamma's AI image tool (70 credits each), then run through `plates/pencil.py`
+so they share one gray graphite look: `python3 trip-reel/plates/pencil.py input.jpg output.jpg 0.85 1.3`
+(the last two numbers are sketch strength and darkness).
+
+The moving parts (the grouper, rod, reel, teen and dad) are still drawn by code on top, because AI images
+can't keep the same characters identical from frame to frame. This is called *compositing*: stacking layers.
+
+The plates are like a photographed drawing on an animation stand: `plate()` pushes in slowly over each shot
+and nudges the drawing a few pixels every frame, so even the still pictures feel hand-animated.
+
+**Load order matters.** The reel's code sits right after the reel on the page, and the plates (about 1 MB) sit
+at the very end. The reel starts with simple code-drawn scenery and swaps each plate in once it arrives.
+On a simulated 4G phone the reel's first frame showed at about 0.45 s, and the drawings finished arriving at about 1.6 s.
 
 ## Key ideas (VFX vocabulary)
 
