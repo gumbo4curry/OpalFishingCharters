@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouper Trip Reel · Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#1d1d1d}
+  body{display:flex;align-items:center;justify-content:center}
+  /* 9:16 frame that fits any screen: full width on phones, full height on desktop */
+  canvas{display:block;aspect-ratio:9/16;height:min(100vh,177.78vw);width:auto;max-width:100vw;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas data-trip-reel tabindex="0" role="img" aria-label="Hand-drawn 10 second reel: a 34 foot Crusader leaves Clearwater Marina, a gag grouper takes the hook, a teenager reels it in while his father cheers, and they hold up the catch back ashore. Tap to pause."></canvas>
+<script src="reel.js"></script>
+</body>
+</html>
