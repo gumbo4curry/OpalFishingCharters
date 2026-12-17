@@ -25,7 +25,7 @@
   var TOTAL = FPS * DUR;       // 120 frames
 
   // Palette: "light black" ink and soft grays on warm paper
-  var INK = '#333333', INK_SOFT = '#555555';
+  var INK = '#3a3a3a', INK_SOFT = '#5c5c5c';
   var G1 = '#8c8c8c', G2 = '#a9a9a9', G3 = '#c4c4c4', G4 = '#dcdcdc', G5 = '#eaeaea';
   var PAPER = '#f1efea';
   var HAND = "'Caveat','Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS','Marker Felt',cursive";
@@ -41,6 +41,36 @@
     [54, 90, shotFight],
     [90, 120, shotLanded]
   ];
+
+  // Pencil background "plates" (AI-generated, then run through plates/pencil.py).
+  // On the charter page they are embedded by inline.py; standalone they load from plates/.
+  // Plates arrive through TripReel.setPlates({name: url}). Until each one has decoded,
+  // its shot uses the code-drawn scenery, so the reel never waits on a download.
+  var plates = {};
+  function setPlates(src) {
+    Object.keys(src).forEach(function (k) {
+      var im = new Image();
+      im.decoding = 'async';
+      im.onload = function () { plates[k] = im; };
+      im.src = src[k];
+    });
+  }
+
+  // Draw a plate like a photographed drawing on an animation stand:
+  // a slow push-in over the shot, plus a tiny shake and twist every frame (stop motion "boil").
+  function plate(c, name, t, o) {
+    var im = plates[name];
+    if (!im) return false;                // not decoded yet: the shot falls back to code-drawn scenery
+    o = o || {};
+    var z = (o.zoom || 1.02) + (o.push == null ? 0.05 : o.push) * ease(t);
+    c.save();
+    c.translate(W / 2 + jit(4) + (o.panX || 0) * t, H / 2 + jit(4) + (o.panY || 0) * t);
+    c.rotate(jit(0.003));
+    c.scale(z, z);
+    c.drawImage(im, -W / 2, -H / 2, W, H);
+    c.restore();
+    return true;
+  }
 
   /* ------------------------------------------------------------------ *
    * 2. RANDOMNESS THAT REPEATS (seeded RNG)
@@ -81,11 +111,11 @@
     if (o.stroke === false) return;
     c.strokeStyle = o.stroke || INK;
     c.lineCap = 'round'; c.lineJoin = 'round';
-    var passes = o.passes || 2;
+    var passes = o.passes || 3;
     for (var k = 0; k < passes; k++) {
       var ox = jit(J), oy = jit(J);
-      c.lineWidth = (o.w || 4) * (k ? 0.6 : 1);
-      c.globalAlpha = k ? 0.5 : 1;
+      c.lineWidth = (o.w || 4) * (k ? 0.55 : 1);
+      c.globalAlpha = k ? 0.38 : 0.92;
       c.beginPath();
       var n = pts.length, end = closed ? n + 1 : n;
       for (var m = 0; m < end; m++) {
@@ -433,6 +463,22 @@
    * 6. THE FOUR SHOTS
    * ------------------------------------------------------------------ */
   function shotMarina(c, f, t) {
+    if (plate(c, 'marina', t, { zoom: 1.04, push: 0.1, panX: 40, panY: -30 })) {
+      // the boat is in the drawing; we add moving water, spray and gulls
+      for (var w = 0; w < 14; w++) {
+        var wy = 1060 + (w % 7) * 70, wx = ((w * 173 + f * 22) % 1300) - 100;
+        sketch(c, [[wx, wy], [wx + 40, wy - 6], [wx + 80, wy]], { w: 3, stroke: G1, passes: 1 });
+      }
+      for (var sp = 0; sp < 6; sp++) {
+        var a = -2.4 + sp * 0.18;
+        var rr = 40 + ((f + sp) % 3) * 18;
+        sketch(c, [[170 + Math.cos(a) * 20, 1250 + Math.sin(a) * 20], [170 + Math.cos(a) * rr, 1250 + Math.sin(a) * rr]], { w: 3.5, passes: 1 });
+      }
+      gull(c, 300 + f * 9, 260 - f * 2, 1.2, f);
+      gull(c, 460 + f * 7, 330 - f * 1.5, 0.9, f + 3);
+      caption(c, f, '6:45 AM \u00b7 Leaving Clearwater Marina');
+      return;
+    }
     // sky
     sun(c, 800, 360, 86, f);
     cloud(c, 260, 300, 1.1);
@@ -485,6 +531,29 @@
   }
 
   function shotUnderwater(c, f, t) {
+    if (!plate(c, 'underwater', t, { zoom: 1.1, push: 0.04, panY: -40 })) shotUnderwaterScenery(c, f);
+    // the grouper fights the hook
+    var thr = Math.sin(f * 1.4) * 0.2;
+    var gx = 520 + Math.sin(f * 0.9) * 30, gy = 900 + Math.cos(f * 1.1) * 26 - t * 120;
+    var s = 1.18;
+    var mouth = [gx + Math.cos(thr) * -318 * s, gy + Math.sin(thr) * -318 * s];
+    sketch(c, [[mouth[0] + 160, 0], mouth], { w: 3, j: 1 });
+    grouper(c, gx, gy, s, thr, f);
+    sketch(c, arcPts(mouth[0] + 6, mouth[1] + 14, 14, -Math.PI * 0.5, Math.PI * 0.9, 8), { w: 4 });
+    for (var q = 0; q < 9; q++) {
+      var by = (1300 - ((f * 40 + q * 150) % 1100));
+      circle(c, mouth[0] - 40 + Math.sin(q * 2.1 + f * 0.5) * 50, by, 8 + (q % 3) * 5, { w: 3, fill: 'rgba(255,255,255,0.4)' });
+    }
+    [[-1, -1], [-1, 1], [1, -1]].forEach(function (d) {
+      var x0 = gx + d[0] * 470, y0 = gy + d[1] * 230;
+      sketch(c, [[x0, y0], [x0 + d[0] * 60, y0 + d[1] * 30]], { w: 5, passes: 1 });
+      sketch(c, [[x0 + 10, y0 + d[1] * 40], [x0 + d[0] * 60 + 10, y0 + d[1] * 70]], { w: 5, passes: 1 });
+    });
+    caption(c, f, '40 ft down \u00b7 Gag grouper on!');
+  }
+
+  // Code-drawn fallback scenery for the underwater shot (used until the plate is ready)
+  function shotUnderwaterScenery(c, f) {
     // deep water: gray wash with light rays
     var g = c.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#d2d2d0'); g.addColorStop(1, '#9d9d9b');
@@ -514,44 +583,21 @@
         sketch(c, bezPts(cp, [cp[0] + Math.cos(ang) * 60, cp[1] + Math.sin(ang) * 80], [cp[0] + Math.cos(ang) * 90, cp[1] + Math.sin(ang) * 150]), { w: 5, stroke: INK_SOFT, passes: 1 });
       }
     });
-    // the grouper fights the hook
-    var thr = Math.sin(f * 1.4) * 0.2;
-    var gx = 520 + Math.sin(f * 0.9) * 30, gy = 1000 + Math.cos(f * 1.1) * 26 - t * 120;
-    var s = 1.18;
-    var mouth = [gx + Math.cos(thr) * -318 * s, gy + Math.sin(thr) * -318 * s];
-    // fishing line from the surface, tight
-    sketch(c, [[mouth[0] + 160, 0], mouth], { w: 3, j: 1 });
-    grouper(c, gx, gy, s, thr, f);
-    // hook in the corner of the mouth
-    sketch(c, arcPts(mouth[0] + 6, mouth[1] + 14, 14, -Math.PI * 0.5, Math.PI * 0.9, 8), { w: 4 });
-    // bubbles + fight marks
-    for (var q = 0; q < 9; q++) {
-      var by = (1300 - ((f * 40 + q * 150) % 1100));
-      circle(c, mouth[0] - 40 + Math.sin(q * 2.1 + f * 0.5) * 50, by, 8 + (q % 3) * 5, { w: 3, fill: 'rgba(255,255,255,0.4)' });
-    }
-    [[-1, -1], [-1, 1], [1, -1]].forEach(function (d, k) {
-      var x0 = gx + d[0] * 520, y0 = gy + d[1] * 230;
-      sketch(c, [[x0, y0], [x0 + d[0] * 60, y0 + d[1] * 30]], { w: 5, passes: 1 });
-      sketch(c, [[x0 + 10, y0 + d[1] * 40], [x0 + d[0] * 60 + 10, y0 + d[1] * 70]], { w: 5, passes: 1 });
-    });
-    caption(c, f, '40 ft down · Gag grouper on!');
   }
 
   function shotFight(c, f, t) {
-    // sky + sea behind the cockpit
+    var hasPlate = plate(c, 'deck', t, { zoom: 1.03, push: 0.05 });
+    var splash = hasPlate ? [1030, 820] : [1010, 1180];
+    if (!hasPlate) fightScenery(c, f);
+    fightAction(c, f, t, splash);
+  }
+  function fightScenery(c, f) {
     var hz = 860;
     cloud(c, 820, 330, 0.9);
     cloud(c, 230, 520, 0.6);
     gull(c, 600, 420, 0.9, f);
     sketch(c, [[0, hz], [W, hz], [W, 1280], [0, 1280]], { closed: true, fill: G5, w: 4 });
     waves(c, hz, 1250, f, { gap: 54 });
-    // the line enters the water with a splash
-    var splash = [1010, 1180];
-    for (var sp = 0; sp < 7; sp++) {
-      var a = -Math.PI / 2 + (sp - 3) * 0.32;
-      var rr = 40 + ((f + sp) % 3) * 22;
-      sketch(c, [[splash[0] + Math.cos(a) * 20, splash[1] + Math.sin(a) * 20], [splash[0] + Math.cos(a) * rr, splash[1] + Math.sin(a) * rr]], { w: 4, passes: 1 });
-    }
     // transom (back wall of the boat) and deck
     sketch(c, [[0, 1240], [W, 1220], [W, 1450], [0, 1470]], { closed: true, fill: '#f6f6f4', w: 5 });
     sketch(c, [[0, 1240], [W, 1220], [W, 1262], [0, 1282]], { closed: true, fill: G3, w: 4 });
@@ -559,6 +605,14 @@
     for (var pl = 0; pl < 7; pl++) sketch(c, [[pl * 180 - 40, H], [pl * 160 + 30, 1460]], { w: 3, stroke: G1, passes: 1 });
     sketch(c, [[860, 1240], [900, 1130]], { w: 8, passes: 1 });
     sketch(c, [[960, 1236], [1000, 1120]], { w: 8, passes: 1 });
+  }
+  function fightAction(c, f, t, splash) {
+    // the line enters the water with a splash
+    for (var sp = 0; sp < 7; sp++) {
+      var a = -Math.PI / 2 + (sp - 3) * 0.32;
+      var rr = 40 + ((f + sp) % 3) * 22;
+      sketch(c, [[splash[0] + Math.cos(a) * 20, splash[1] + Math.sin(a) * 20], [splash[0] + Math.cos(a) * rr, splash[1] + Math.sin(a) * rr]], { w: 4, passes: 1 });
+    }
     // Dad, behind, cheering
     var dadBounce = Math.abs(Math.sin(f * 0.8)) * 14;
     person(c, {
@@ -589,7 +643,20 @@
   }
 
   function shotLanded(c, f, t) {
-    // back ashore: Clearwater Beach behind them
+    var hasPlate = plate(c, 'dock', t, { zoom: 1.03, push: 0.04 });
+    if (!hasPlate) landedScenery(c, f);
+    c.save();
+    // on the drawing, the cockpit sits higher up the frame, so stand the family up there
+    if (hasPlate) { c.translate(W / 2, 0); c.scale(0.88, 0.88); c.translate(-W / 2, -150); }
+    landedAction(c, f, t);
+    c.restore();
+    scribbleText(c, 'Gag grouper \u00b7 34\u2019 Crusader', W / 2, 1600, 50, { rot: 0.03, bg: '#fbfbf8' });
+    scribbleText(c, 'Opal Sands \u00b7 Clearwater Beach', W / 2, 1830, 46, { bg: '#fbfbf8' });
+    caption(c, f, 'Landed! Back ashore by noon');
+    var since = f - 90;
+    if (since < 3) { c.fillStyle = 'rgba(255,255,255,' + (0.85 - since * 0.3) + ')'; c.fillRect(0, 0, W, H); }
+  }
+  function landedScenery(c, f) {
     var hz = 900;
     sun(c, 860, 320, 72, f);
     cloud(c, 260, 360, 0.8);
@@ -605,6 +672,8 @@
     // boat rail + deck
     sketch(c, [[0, 1260], [W, 1250], [W, 1300], [0, 1310]], { closed: true, fill: G3, w: 4.5 });
     sketch(c, [[0, 1310], [W, 1300], [W, H], [0, H]], { closed: true, fill: G4, w: 5 });
+  }
+  function landedAction(c, f, t) {
     // Dad behind, hand on his son's shoulder, thumbs up
     person(c, {
       head: [770, 740], r: 70, sh: [770, 860], hip: [770, 1170],
@@ -631,12 +700,6 @@
         sketch(c, [[sp[0] + Math.cos(ang) * 10, sp[1] + Math.sin(ang) * 10], [sp[0] + Math.cos(ang) * 30, sp[1] + Math.sin(ang) * 30]], { w: 4, passes: 1 });
       }
     });
-    scribbleText(c, 'Gag grouper · 34\u2019 Crusader', W / 2, 1530, 50, { rot: 0.03, bg: '#fbfbf8' });
-    scribbleText(c, 'Opal Sands \u00b7 Clearwater Beach', W / 2, 1830, 44, { color: INK_SOFT });
-    caption(c, f, 'Landed! Back ashore by noon');
-    // camera flash as the shot begins
-    var since = f - 90;
-    if (since < 3) { c.fillStyle = 'rgba(255,255,255,' + (0.85 - since * 0.3) + ')'; c.fillRect(0, 0, W, H); }
   }
 
   function caption(c, f, text) {
@@ -697,8 +760,11 @@
   }
 
   makePaper();
-  var api = { W: W, H: H, FPS: FPS, TOTAL: TOTAL, drawFrame: drawFrame, mount: mount };
+  var api = { W: W, H: H, FPS: FPS, TOTAL: TOTAL, drawFrame: drawFrame, mount: mount, setPlates: setPlates };
   window.TripReel = api;
-  function init() { document.querySelectorAll('canvas[data-trip-reel]').forEach(mount); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  // Start any reel canvas already on the page now (this script sits right after it),
+  // instead of waiting for the rest of the page to download.
+  document.querySelectorAll('canvas[data-trip-reel]').forEach(function (cv) {
+    if (!cv.dataset.mounted) { cv.dataset.mounted = '1'; mount(cv); }
+  });
 })();
