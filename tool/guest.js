@@ -6,7 +6,7 @@
   var C = OpalCore, el = C.el;
   var hash = /^#g=([A-Za-z0-9_-]+)$/.exec(location.hash);
   var g = C.cleanGuest(hash && C.decode(hash[1])) || C.cleanGuest({});
-  var personal = !!g.r;
+  g.cp = g.cp || OpalCatalog.deskPhone;
   var exp = OpalCatalog.experience(g.x) || OpalCatalog.experiences[0];
   var booked = g.b && OpalCatalog.option(exp, g.b.o);
   var options = booked ? [booked] : exp.options.filter(function (o) { return !g.o.length || g.o.indexOf(o.id) >= 0; });
@@ -161,11 +161,9 @@
   $('ctaA').textContent = booked ? 'Anything else' : 'Ready to lock in';
   $('ctaB').textContent = booked ? 'we can arrange?' : g.d ? C.formatDate(g.d, 'friendly') + '?' : 'your day?';
   $('ctaText').textContent = booked ? 'A dinner table, a ride to the dock, a cooler for the catch: just ask.' : "Tell us which one feels right and we'll handle the reservation, the timing, and any plans for after.";
-  // The number comes from the desk's settings. With none set, no number is shown at all.
-  if (g.cp) $('contact').append(el('a', { class: 'btn btn-gold', href: tel(g.cp), id: 'callDesk', text: 'Call the concierge desk · ' + C.fmtPhone(g.cp) }));
+  $('contact').append(el('a', { class: 'btn btn-gold', href: tel(g.cp), id: 'callDesk', text: 'Call the concierge desk · ' + C.fmtPhone(g.cp) }));
   if (g.ct) $('contact').append(el('a', { class: 'btn btn-ghost', href: 'sms:+1' + g.ct, text: 'Text us' }));
   if (g.ce) $('contact').append(el('a', { class: 'btn btn-ghost', href: 'mailto:' + g.ce, text: 'Email us' }));
-  if (!g.cp && !g.ct && !g.ce) $('contact').append(el('p', { class: 'visit', text: 'Stop by the concierge desk in the lobby and we will take it from there.' }));
   if (g.cn) $('sigName').textContent = 'With warm regards, ' + g.cn;
   $('footFor').textContent = g.n ? 'Curated for ' + g.n + (g.d ? ' · ' + C.formatDate(g.d) : '') : 'Opal Sands Concierge';
 
@@ -186,7 +184,7 @@
       field('Anything we should know? (optional)', el('textarea', { name: 'm', rows: 3, maxlength: 300, placeholder: exp.land ? 'Allergies, a celebration, seating' : 'Ages, experience, a celebration' }))
     ].filter(Boolean));
     $('reqDone').hidden = true;
-    $('reqHow').textContent = g.ce || g.ct ? 'This opens a message to the concierge desk with everything filled in. Press send to deliver it.' : 'Copy your request and share it with the concierge desk.';
+    $('reqHow').textContent = g.ce || g.ct ? 'This opens a message to the concierge desk with everything filled in. Press send to deliver it.' : 'Copy your request to share with us, or call the concierge desk at ' + C.fmtPhone(g.cp) + '.';
     dlg.showModal();
   }
 

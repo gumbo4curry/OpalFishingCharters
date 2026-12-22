@@ -10,7 +10,7 @@
   var tab = 'today', draft = null, built = null, filter = { q: '', status: '' }, period = 30, storageOk = true;
 
   // ---------- saved data ----------
-  function blank() { return { v: 1, settings: { name: 'Opal Sands Concierge', phone: '', text: '', email: '' }, guests: [], timer: null, backup: 0 }; }
+  function blank() { return { v: 1, settings: { name: 'Opal Sands Concierge', phone: Cat.deskPhone, text: '', email: '' }, guests: [], timer: null, backup: 0 }; }
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
@@ -21,7 +21,7 @@
   function tidy(s) {
     if (!s || s.v !== 1 || !Array.isArray(s.guests)) throw new Error('Not a desk backup');
     var out = blank(), set = s.settings || {};
-    out.settings = { name: String(set.name || '').slice(0, 60), phone: C.phone(set.phone), text: C.phone(set.text), email: C.email(set.email) };
+    out.settings = { name: String(set.name || '').slice(0, 60), phone: C.phone(set.phone) || Cat.deskPhone, text: C.phone(set.text), email: C.email(set.email) };
     out.guests = s.guests.filter(function (g) { return g && /^[A-Z0-9]{6}$/.test(g.id) && g.t && typeof g.t.sent === 'number' && Cat.experience(g.exp) && K.LABELS[g.status]; });
     out.timer = s.timer && typeof s.timer.start === 'number' ? s.timer : null;
     out.backup = +s.backup || 0;
@@ -47,7 +47,7 @@
   function btn(text, fn, cls, more) { var p = { type: 'button', class: 'btn ' + (cls || ''), text: text, on: { click: fn } }; for (var k in more) p[k] = more[k]; return el('button', p); }
   function f(label, input, help, full) { return el('label', { class: 'f' + (full ? ' full' : '') }, [el('span', { text: label }), input, help && el('small', { text: help })]); }
   function select(props, items, value) { var s = el('select', props, items.map(function (i) { return el('option', { value: i[0], text: i[1] }); })); s.value = value; return s; }
-  function hasContact(s) { return !!(s.phone || s.text || s.email); }
+  function canReceive(s) { return !!(s.text || s.email); }
   function copied(what) { return function (ok) { toast(ok ? what + ' copied.' : "That couldn't be copied. Select the text and copy it by hand."); }; }
   function optOf(g, id) { return Cat.option(Cat.experience(g.exp), id); }
   function plain(iso) { return iso ? C.formatDate(iso) : 'No date yet'; }
@@ -139,7 +139,7 @@
     return [el('div', { class: 'head' }, el('h2', { text: d.edit ? 'Edit guest page' : 'New guest page' })), contactNotice(), el('div', { class: 'build' }, [form, side])];
   }
   function contactNotice() {
-    return hasContact(state.settings) ? null : el('div', { class: 'notice' }, [el('p', { text: 'Add your desk phone or email so guests can reach you and send requests from their page.' }), btn('Add contact details', function () { go('settings'); }, 'small')]);
+    return canReceive(state.settings) ? null : el('div', { class: 'notice' }, [el('p', { text: 'Add an email or text number so requests from guest pages reach you. Until then, guests can only call.' }), btn('Add contact details', function () { go('settings'); }, 'small')]);
   }
 
   // ---------- today ----------
@@ -345,6 +345,7 @@
         out[p[1]] = d;
       });
       if (email.value.trim() && !(out.email = C.email(email.value))) err.textContent = 'Check the email address.';
+      out.phone = out.phone || Cat.deskPhone;
       if (err.textContent) return;
       if (update(function (x) { x.settings = out; })) { render(); toast('Saved. New links will use these details. Send guests a fresh link if theirs is older.'); }
     }

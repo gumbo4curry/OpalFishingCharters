@@ -346,7 +346,6 @@
   .check-list li::before{content:"";flex:none;width:7px;height:7px;margin-top:.6em;border-radius:50%;background:var(--teal-light)}
   .incl li::before{background:var(--gold)}
   .contact{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .concierge .contact .visit{margin:0}
   .concierge-sig b{font-weight:400}
   .req{border:none;border-radius:20px;padding:0;margin:auto;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:var(--ink);background:var(--ivory);box-shadow:var(--shadow)}
   .req::backdrop{background:rgba(8,27,48,.6)}
@@ -1323,7 +1322,7 @@
   <div class="wrap">
     <h2><span data-edit id="ctaA">Ready to lock in</span> <em data-edit id="ctaB">your day?</em></h2>
     <p data-edit id="ctaText"></p>
-    <!-- Filled from the desk settings carried in the guest link. Never hard-code a number here. -->
+    <!-- Filled by tool/guest.js. The desk number is set once, in tool/catalog.js. -->
     <div class="contact" id="contact"></div>
     <div class="concierge-sig" data-edit><b id="sigName">With warm regards, Opal Sands Concierge</b><span>Les Clefs d'Or Service · Clearwater Beach</span></div>
   </div>
@@ -1369,6 +1368,9 @@ var OpalCatalog = (function () {
   'use strict';
 
   var MARINA = 'Clearwater Beach Marina, 25 Causeway Blvd, Clearwater Beach, FL 33767';
+
+  // The concierge desk's own number. Settings on the desk page can override it.
+  var DESK_PHONE = '7274506265';
 
   // ---------- operators' options ----------
   var happyHour = {
@@ -1570,7 +1572,7 @@ var OpalCatalog = (function () {
     experiences.forEach(function (e) { e.options.forEach(function (o) { if (o.phone) out[o.phone] = o.operator; if (o.dinner) out[o.dinner.phone] = o.dinner.name; }); });
     return out;
   }
-  return { experiences: experiences, experience: experience, option: option, operatorPhones: operatorPhones };
+  return { deskPhone: DESK_PHONE, experiences: experiences, experience: experience, option: option, operatorPhones: operatorPhones };
 })();
 if (typeof module !== 'undefined') module.exports = OpalCatalog;
 
@@ -1810,7 +1812,7 @@ if (typeof module !== 'undefined') module.exports = OpalCore;
   var C = OpalCore, el = C.el;
   var hash = /^#g=([A-Za-z0-9_-]+)$/.exec(location.hash);
   var g = C.cleanGuest(hash && C.decode(hash[1])) || C.cleanGuest({});
-  var personal = !!g.r;
+  g.cp = g.cp || OpalCatalog.deskPhone;
   var exp = OpalCatalog.experience(g.x) || OpalCatalog.experiences[0];
   var booked = g.b && OpalCatalog.option(exp, g.b.o);
   var options = booked ? [booked] : exp.options.filter(function (o) { return !g.o.length || g.o.indexOf(o.id) >= 0; });
@@ -1965,11 +1967,9 @@ if (typeof module !== 'undefined') module.exports = OpalCore;
   $('ctaA').textContent = booked ? 'Anything else' : 'Ready to lock in';
   $('ctaB').textContent = booked ? 'we can arrange?' : g.d ? C.formatDate(g.d, 'friendly') + '?' : 'your day?';
   $('ctaText').textContent = booked ? 'A dinner table, a ride to the dock, a cooler for the catch: just ask.' : "Tell us which one feels right and we'll handle the reservation, the timing, and any plans for after.";
-  // The number comes from the desk's settings. With none set, no number is shown at all.
-  if (g.cp) $('contact').append(el('a', { class: 'btn btn-gold', href: tel(g.cp), id: 'callDesk', text: 'Call the concierge desk · ' + C.fmtPhone(g.cp) }));
+  $('contact').append(el('a', { class: 'btn btn-gold', href: tel(g.cp), id: 'callDesk', text: 'Call the concierge desk · ' + C.fmtPhone(g.cp) }));
   if (g.ct) $('contact').append(el('a', { class: 'btn btn-ghost', href: 'sms:+1' + g.ct, text: 'Text us' }));
   if (g.ce) $('contact').append(el('a', { class: 'btn btn-ghost', href: 'mailto:' + g.ce, text: 'Email us' }));
-  if (!g.cp && !g.ct && !g.ce) $('contact').append(el('p', { class: 'visit', text: 'Stop by the concierge desk in the lobby and we will take it from there.' }));
   if (g.cn) $('sigName').textContent = 'With warm regards, ' + g.cn;
   $('footFor').textContent = g.n ? 'Curated for ' + g.n + (g.d ? ' · ' + C.formatDate(g.d) : '') : 'Opal Sands Concierge';
 
@@ -1990,7 +1990,7 @@ if (typeof module !== 'undefined') module.exports = OpalCore;
       field('Anything we should know? (optional)', el('textarea', { name: 'm', rows: 3, maxlength: 300, placeholder: exp.land ? 'Allergies, a celebration, seating' : 'Ages, experience, a celebration' }))
     ].filter(Boolean));
     $('reqDone').hidden = true;
-    $('reqHow').textContent = g.ce || g.ct ? 'This opens a message to the concierge desk with everything filled in. Press send to deliver it.' : 'Copy your request and share it with the concierge desk.';
+    $('reqHow').textContent = g.ce || g.ct ? 'This opens a message to the concierge desk with everything filled in. Press send to deliver it.' : 'Copy your request to share with us, or call the concierge desk at ' + C.fmtPhone(g.cp) + '.';
     dlg.showModal();
   }
 

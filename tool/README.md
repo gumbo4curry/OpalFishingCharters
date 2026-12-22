@@ -21,7 +21,7 @@ Two pages that work together. Both are plain files, so GitHub Pages hosts them f
 - **The tracker lives in your browser** (`localStorage`). It isn't shared between devices. Use **Settings > Save backup**.
 - **"Viewed" is marked by hand.** Knowing it automatically would need a server that watches guests open pages.
 - **The weekday is calculated** from the date, so the two can never disagree.
-- **Your phone number is never written in the code.** It comes from Settings, which refuses any number belonging to an operator.
+- **The desk number is set once**, in `catalog.js`. Settings can override it, and refuses any number belonging to an operator.
 - **This repository is public.** Never put real guest details in these files.
 
 ## Files

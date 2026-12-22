@@ -10,6 +10,9 @@ var OpalCatalog = (function () {
 
   var MARINA = 'Clearwater Beach Marina, 25 Causeway Blvd, Clearwater Beach, FL 33767';
 
+  // The concierge desk's own number. Settings on the desk page can override it.
+  var DESK_PHONE = '7274506265';
+
   // ---------- operators' options ----------
   var happyHour = {
     id: 'happyhour', operator: 'Happy Hour Charter', name: 'Happy Hour Charter', featured: 'Concierge pick',
@@ -210,6 +213,6 @@ var OpalCatalog = (function () {
     experiences.forEach(function (e) { e.options.forEach(function (o) { if (o.phone) out[o.phone] = o.operator; if (o.dinner) out[o.dinner.phone] = o.dinner.name; }); });
     return out;
   }
-  return { experiences: experiences, experience: experience, option: option, operatorPhones: operatorPhones };
+  return { deskPhone: DESK_PHONE, experiences: experiences, experience: experience, option: option, operatorPhones: operatorPhones };
 })();
 if (typeof module !== 'undefined') module.exports = OpalCatalog;

@@ -49,6 +49,8 @@ test('reminders', () => {
   assert.deepEqual(keys({ status: 'booked', date: '2027-01-11', done: { followup: true, tripday: true } }), ['reconfirm 2027-01-10']);
 });
 test('catalog is complete', () => {
+  assert.equal(C.phone(Cat.deskPhone), Cat.deskPhone);
+  assert.ok(!Cat.operatorPhones()[Cat.deskPhone], 'the desk number must not be an operator number');
   const ids = new Set();
   for (const e of Cat.experiences) for (const o of e.options) {
     assert.ok(!ids.has(o.id), o.id); ids.add(o.id);
