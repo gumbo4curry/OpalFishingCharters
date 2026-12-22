@@ -103,7 +103,7 @@
         f.gust !== null && el('li', {}, [el('span', { text: 'Gusts' }), el('b', { text: f.gust + ' knots' })])
       ]),
       el('p', { text: exp.land ? '' : C.seaNote(f) }),
-      el('p', { class: 'fine' }, ['Updated each time you open this page. Data: ', el('a', { href: 'https://open-meteo.com/', target: '_blank', rel: 'noopener noreferrer', text: 'Open-Meteo' })])
+      el('p', { class: 'fine' }, ['Updated each time you open this page. Data: ', el('a', { href: 'https://www.weather.gov/tbw/', target: '_blank', rel: 'noopener noreferrer', text: 'National Weather Service' })])
     ];
     else if (r.state === 'early') kids = [el('p', { text: "It's a little early to call. Open this page again from " + C.formatDate(r.from, 'friendly') + ' and the forecast for your day will be here.' })];
     else if (r.state === 'past') kids = [el('p', { text: 'We hope it was a wonderful day.' })];

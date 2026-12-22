@@ -476,21 +476,38 @@ var OpalCore = (function () {
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
 
-  // ---------- forecast (Open-Meteo, free, no key; only the beach's coordinates are sent) ----------
-  var FORECAST_DAYS = 16;
-  var CODES = [[0, 'Clear'], [2, 'Partly cloudy'], [3, 'Overcast'], [48, 'Fog'], [57, 'Drizzle'], [67, 'Rain'], [77, 'Snow'], [82, 'Showers'], [86, 'Snow showers'], [99, 'Thunderstorms']];
-  function forecastUrl(iso) {
-    return 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max' +
-      '&temperature_unit=fahrenheit&wind_speed_unit=kn&timezone=America%2FNew_York&start_date=' + iso + '&end_date=' + iso;
+  // ---------- forecast (US National Weather Service: free, public, no key; only the beach's coordinates are sent) ----------
+  var FORECAST_DAYS = 7; // the service looks about a week ahead
+  var POINT_URL = 'https://api.weather.gov/points/' + LAT + ',' + LON;
+  // "2026-12-22T12:00:00+00:00/PT13H" -> [start, end] in milliseconds
+  function interval(text) {
+    var p = String(text).split('/'), start = Date.parse(p[0]), d = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?$/.exec(p[1] || '');
+    return isNaN(start) || !d ? null : [start, start + ((+d[1] || 0) * 1440 + (+d[2] || 0) * 60 + (+d[3] || 0)) * 6e4];
   }
-  function readForecast(json) {
-    var d = json && json.daily;
-    function n(k) { var v = d && Array.isArray(d[k]) ? d[k][0] : null; return typeof v === 'number' ? Math.round(v) : null; }
-    var code = n('weather_code'), hi = n('temperature_2m_max'), wind = n('wind_speed_10m_max');
+  // Boils the service's hour-by-hour data down to one day, 6 AM to 8 PM at the resort.
+  function readForecast(json, iso) {
+    var props = json && json.properties, d = parseDate(iso);
+    if (!props || !d) return null;
+    var midnight = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), -easternOffset(iso)), from = midnight + 6 * 36e5, to = midnight + 20 * 36e5;
+    function during(name) {
+      var list = props[name] && Array.isArray(props[name].values) ? props[name].values : [];
+      return list.filter(function (v) { var t = v && interval(v.validTime); return t && t[0] < to && t[1] > from; }).map(function (v) { return v.value; });
+    }
+    function numbers(name, unit) {
+      return props[name] && props[name].uom === 'wmoUnit:' + unit ? during(name).filter(function (v) { return typeof v === 'number'; }) : [];
+    }
+    function max(a, scale) { return a.length ? Math.round(scale(Math.max.apply(null, a))) : null; }
+    function f(c) { return c * 9 / 5 + 32; }
+    function knots(k) { return k / 1.852; }
+    function same(n) { return n; }
+    var hi = max(numbers('maxTemperature', 'degC'), f), wind = max(numbers('windSpeed', 'km_h-1'), knots), rain = max(numbers('probabilityOfPrecipitation', 'percent'), same);
+    if (hi === null) hi = max(numbers('temperature', 'degC'), f);
     if (hi === null || wind === null) return null;
-    var sky = code === null ? null : CODES.filter(function (c) { return code <= c[0]; })[0];
-    return { sky: sky ? sky[1] : 'Forecast', hi: hi, lo: n('temperature_2m_min'), rain: n('precipitation_probability_max'), wind: wind, gust: n('wind_gusts_10m_max'), storm: code !== null && code >= 95 };
+    var kinds = [].concat.apply([], during('weather')).map(function (w) { return w && w.weather || ''; }).join(' ');
+    var clouds = numbers('skyCover', 'percent'), cover = clouds.length ? clouds.reduce(function (s, n) { return s + n; }, 0) / clouds.length : null;
+    var storm = /thunder/.test(kinds), wet = /rain|drizzle/.test(kinds) && rain !== null && rain >= 30;
+    var sky = storm ? 'Chance of storms' : wet ? 'Chance of rain' : /fog/.test(kinds) ? 'Some fog' : cover === null ? 'Forecast' : cover < 25 ? 'Mostly sunny' : cover < 65 ? 'Partly cloudy' : 'Mostly cloudy';
+    return { sky: sky, hi: hi, rain: rain, wind: wind, gust: max(numbers('windGust', 'km_h-1'), knots), storm: storm };
   }
   // A plain-English reading, not a go/no-go call. The captain always decides.
   function seaNote(f) {
@@ -503,10 +520,17 @@ var OpalCore = (function () {
     var n = daysUntil(iso);
     if (n < 0) return Promise.resolve({ state: 'past' });
     if (n >= FORECAST_DAYS) return Promise.resolve({ state: 'early', from: addDays(iso, 1 - FORECAST_DAYS) });
-    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 8000);
-    return fetch(forecastUrl(iso), { signal: ctl.signal, referrerPolicy: 'no-referrer' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (j) { var f = readForecast(j); return f ? { state: 'ok', f: f } : { state: 'error' }; })
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 12000);
+    function get(url) {
+      return fetch(url, { signal: ctl.signal, referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    }
+    return get(POINT_URL)
+      .then(function (p) {
+        var url = String(p.properties.forecastGridData);
+        if (url.indexOf('https://api.weather.gov/') !== 0) throw new Error('Unexpected address');
+        return get(url);
+      })
+      .then(function (j) { var f = readForecast(j, iso); return f ? { state: 'ok', f: f } : { state: 'error' }; })
       .catch(function () { return { state: 'error' }; })
       .finally(function () { clearTimeout(timer); });
   }
@@ -540,7 +564,7 @@ var OpalCore = (function () {
     numberWord: numberWord, capital: capital, people: people, sunset: sunset, easternOffset: easternOffset,
     encode: encode, decode: decode, cleanGuest: cleanGuest, cleanRequest: cleanRequest, newRef: newRef, phone: phone, email: email, party: party, fmtPhone: fmtPhone,
     directions: directions, ics: ics, googleCalendar: googleCalendar, download: download,
-    forecast: forecast, readForecast: readForecast, seaNote: seaNote, forecastUrl: forecastUrl, el: el, copy: copy
+    forecast: forecast, readForecast: readForecast, seaNote: seaNote, el: el, copy: copy
   };
 })();
 if (typeof module !== 'undefined') module.exports = OpalCore;

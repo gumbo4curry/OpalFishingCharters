@@ -26,10 +26,20 @@ test('calendar times convert from Clearwater time, winter and summer', () => {
   assert.ok(long.split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
   assert.match(long, /DTEND;VALUE=DATE:20270201/);
 });
-test('forecast reading copes with missing data', () => {
-  assert.equal(C.readForecast({}), null);
-  const f = C.readForecast({ daily: { weather_code: [95], temperature_2m_max: [71.6], temperature_2m_min: [60], precipitation_probability_max: [null], wind_speed_10m_max: [12], wind_gusts_10m_max: [20] } });
-  assert.deepEqual([f.sky, f.hi, f.rain, f.storm], ['Thunderstorms', 72, null, true]);
+test('forecast reads the right day, converts units and copes with missing data', () => {
+  assert.equal(C.readForecast({}, '2026-12-23'), null);
+  assert.equal(C.readForecast({ properties: {} }, '2026-12-23'), null);
+  const v = (uom, ...values) => ({ uom: 'wmoUnit:' + uom, values: values.map(([validTime, value]) => ({ validTime, value })) });
+  const day = '2026-12-23T12:00:00+00:00/PT13H', before = '2026-12-22T12:00:00+00:00/PT13H';
+  const properties = {
+    maxTemperature: v('degC', [before, 30], [day, 20]), windSpeed: v('km_h-1', [before, 90], [day, 18.52], ['2026-12-23T18:00:00+00:00/PT1H', 27.78]),
+    skyCover: v('percent', [day, 10]), weather: { values: [{ validTime: before, value: [{ weather: 'thunderstorms' }] }, { validTime: day, value: [{ weather: null }] }] }
+  };
+  assert.deepEqual(C.readForecast({ properties }, '2026-12-23'), { sky: 'Mostly sunny', hi: 68, rain: null, wind: 15, gust: null, storm: false });
+  assert.equal(C.readForecast({ properties }, '2026-12-22').storm, true);
+  assert.equal(C.readForecast({ properties }, '2026-12-24'), null);
+  properties.windSpeed.uom = 'wmoUnit:m_s-1';
+  assert.equal(C.readForecast({ properties }, '2026-12-23'), null, 'an unknown unit is never shown as knots');
 });
 test('KPIs', () => {
   const H = 36e5, now = 1.8e12, g = (t, operator) => ({ t, operator, seconds: 600 });
