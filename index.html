@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deep Sea Fishing · Curated for Sample Guest · Opal Sands Resort</title>
+<title>Curated by the Opal Sands Concierge</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Mono:wght@400;500&family=Caveat:wght@700&display=swap" rel="stylesheet">
@@ -177,8 +179,7 @@
   }
   .charter:hover{transform:translateY(-3px);box-shadow:0 22px 54px -30px rgba(8,27,48,.5)}
   .charter.featured{border:1.5px solid var(--gold);background:linear-gradient(180deg,#fffdf8,#fff)}
-  .charter.featured::after{
-    content:"CONCIERGE PICK · 15% GUEST RATE";
+  .ribbon{text-transform:uppercase;
     position:absolute;top:-11px;left:34px;
     font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;
     background:var(--gold);color:var(--navy-deep);padding:5px 14px;border-radius:100px;
@@ -311,6 +312,54 @@
   @media(max-width:900px){.reel-grid{grid-template-columns:1fr;gap:34px}.reel-frame{margin:0 auto}}
   @media print{.reel-sec{display:none}}
 
+  /* ---------- guest tool ---------- */
+  [hidden]{display:none!important}
+  .btn{border:none;cursor:pointer}
+  .btn-navy{background:var(--navy);color:var(--ivory)}
+  .btn-navy:hover{background:var(--teal);transform:translateY(-2px)}
+  :focus-visible{outline:3px solid var(--teal-light);outline-offset:3px}
+  .guest-note{max-width:46ch;margin:-14px 0 34px;padding-left:18px;border-left:2px solid var(--gold);font-family:var(--f-display);font-style:italic;font-size:1.12rem;color:var(--gold-soft);white-space:pre-line}
+  .res-row{gap:18px}
+  .res-row .v{text-align:right;overflow-wrap:anywhere}
+  .ch-price{max-width:230px}
+  .ch-price .amt-text{font-size:1.55rem}
+  .ch-price .price-note{font-size:.8rem;color:#5c6f80;margin-top:6px}
+  .ch-req{margin-top:16px}
+  .ch-req .btn{padding:14px 20px}
+  .fit-note{margin-top:14px;font-size:.92rem;color:#8a4b12}
+  .rate-note{font-size:.84rem;color:#5c6f80;margin:-8px 0 26px}
+  .tripday{padding:64px 0 74px;background:var(--ivory)}
+  .day-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .day-card{background:#fff;border:1px solid rgba(14,42,71,.1);border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;color:#43596d}
+  .day-card h3{font-family:var(--f-display);font-weight:500;font-size:1.3rem;color:var(--navy)}
+  .day-card>div{width:100%;display:grid;gap:8px}
+  .day-card .place{gap:2px}
+  .day-card .place b{color:var(--navy)}
+  .day-link{color:#1F6F7E;font-weight:500;padding:4px 0}
+  .wx-main{font-family:var(--f-display);font-size:1.5rem;line-height:1.2;color:var(--navy)}
+  .wx{list-style:none}
+  .wx li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(14,42,71,.08)}
+  .wx b{color:var(--navy);font-weight:600}
+  .fine{font-size:.82rem;color:#5c6f80}
+  .fine a{color:inherit}
+  .arrive{color:var(--navy);font-weight:600}
+  .check-list li::before{content:"";flex:none;width:7px;height:7px;margin-top:.6em;border-radius:50%;background:var(--teal-light)}
+  .incl li::before{background:var(--gold)}
+  .contact{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .concierge-sig b{font-weight:400}
+  .req{border:none;border-radius:20px;padding:0;margin:auto;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:var(--ink);background:var(--ivory);box-shadow:var(--shadow)}
+  .req::backdrop{background:rgba(8,27,48,.6)}
+  .req form{padding:28px;display:grid;gap:18px}
+  .req h2{font-family:var(--f-display);font-weight:500;font-size:1.6rem;line-height:1.15;color:var(--navy)}
+  .req-fields{display:grid;gap:14px}
+  .rq-field{display:grid;gap:5px;font-size:.92rem;font-weight:500;color:var(--navy)}
+  .rq-field input,.rq-field select,.rq-field textarea{font:inherit;font-weight:400;font-size:16px;width:100%;min-height:46px;padding:10px 12px;border:1px solid rgba(14,42,71,.35);border-radius:10px;background:#fff;color:var(--ink)}
+  .req-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .req-actions .btn{padding:14px 18px}
+  .btn-line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px rgba(14,42,71,.4)}
+  .req-done{background:rgba(45,140,158,.12);border-radius:10px;padding:12px 14px;font-size:.95rem}
+  @media(max-width:900px){.day-grid{grid-template-columns:1fr}.ch-price{max-width:none}}
+
   /* ---------- responsive ---------- */
   @media(max-width:900px){
     .hero-grid{grid-template-columns:1fr;gap:40px}
@@ -353,7 +402,7 @@
 </div>
 
 <!-- FLOATING EDIT BUTTON -->
-<button class="edit-fab" id="editFab" aria-label="Edit this page">
+<button class="edit-fab" id="editFab" hidden aria-label="Edit this page">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
   Edit page
 </button>
@@ -363,11 +412,12 @@
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow" data-edit>Opal Sands Resort · Concierge Services</div>
-      <h1><span data-edit>Deep Sea</span><br><em data-edit>Awaits, Guest</em></h1>
-      <div class="sub" data-edit>Three anglers · A morning on the Gulf · July 7th</div>
-      <p class="lede" data-edit>You called about a half-day charter — so we've done the legwork. Here are the boats we trust for guests of Opal properties, with honest notes on which one fits the day you're picturing. Reserve in a call; we'll handle the rest.</p>
+      <h1><span data-edit id="heroA">Deep Sea</span><br><em data-edit id="heroB">Awaits</em></h1>
+      <div class="sub" data-edit id="heroSub"></div>
+      <p class="lede" data-edit id="heroLede"></p>
+      <div id="heroNote"></div>
       <div class="hero-cta">
-        <a href="#charters" class="btn btn-gold">View the charters
+        <a href="#charters" class="btn btn-gold" id="heroCta">View your options
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a href="#concierge" class="btn btn-ghost">Ask the concierge</a>
@@ -375,11 +425,8 @@
     </div>
 
     <div class="res-card">
-      <div class="res-row"><span class="k">Guest</span><span class="v" data-edit>Sample Guest</span></div>
-      <div class="res-row"><span class="k">Party</span><span class="v" data-edit>3 Anglers</span></div>
-      <div class="res-row"><span class="k">Date</span><span class="v" data-edit>Mon · July 7</span></div>
-      <div class="res-row"><span class="k">Trip</span><span class="v" data-edit>Half Day</span></div>
-      <p class="res-note" data-edit>Prepared for you by the Opal Sands concierge team. Rates and departure times shown are current at time of preparation and confirmed at booking.</p>
+      <div id="resRows"></div>
+      <p class="res-note" data-edit>Prepared for you by the Opal Sands concierge team. Rates and departure times are confirmed at booking.</p>
     </div>
   </div>
 </section>
@@ -390,87 +437,34 @@
 <section class="charters" id="charters">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-kicker" data-edit>The Options</div>
-      <h2 class="sec-title"><span data-edit>Three boats,</span> <em data-edit>three kinds of day</em></h2>
-      <p class="sec-intro" data-edit>Not every "fishing charter" means the same water. We've sorted these by what you'll actually experience — a private, relaxed morning close to shore, or true offshore deep-sea miles out.</p>
+      <div class="sec-kicker" data-edit id="optKicker">The Options</div>
+      <h2 class="sec-title"><span data-edit id="optTitleA">Your options,</span> <em data-edit id="optTitleB">hand-picked</em></h2>
+      <p class="sec-intro" data-edit id="optIntro"></p>
     </div>
 
-    <!-- FEATURED: Happy Hour -->
-    <div class="charter featured">
-      <div class="ch-index">01</div>
-      <div class="ch-body">
-        <h3 data-edit>Happy Hour Charter</h3>
-        <div class="ch-type" data-edit>Private Inshore Charter · Up to 4 anglers</div>
-        <p class="ch-desc" data-edit>Our go-to for a relaxed, private morning on the water. Local captains, a premium boat that's yours alone, and calm inshore waters — the easy, comfortable choice for a group that wants the experience without the long offshore run. All permits, gear, and bait handled.</p>
-        <div class="ch-meta">
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Half-day departures</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>Private · your group only</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Permits + gear + bait</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Dock: 69 Bay Esplanade</span>
-        </div>
-      </div>
-      <div class="ch-price">
-        <div class="from">Private, from</div>
-        <div class="amt">$749</div>
-        <div class="unit">per charter</div>
-        <div class="strike">$749 standard</div>
-        <div class="save" data-edit>Guest rate: $637 *</div>
-        <div class="ch-book"><a href="tel:7276152972">Call (727) 615-2972</a></div>
-      </div>
-    </div>
-
-    <div class="offshore-callout">
+    <!-- One card per option, built by tool/guest.js from tool/catalog.js -->
+    <div id="options"></div>
+    <div class="offshore-callout" id="callout" hidden>
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#DcC489" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M12 22v-6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M22 12h-6"/></svg></div>
-      <p data-edit><strong>A quick, honest note on "deep sea":</strong> True deep-sea (offshore) fishing means running 9+ miles into the Gulf for snapper, grouper, and larger species. Of these three, only <strong>Hubbard's Marina</strong> runs genuine offshore trips. Happy Hour and Wish Upon A Fish are private <em>inshore/nearshore</em> charters — calmer water, closer in. Both are wonderful; they're just different days. If Guest has her heart set on the deep blue water, point her to option 03.</p>
+      <p data-edit id="calloutText"></p>
     </div>
+    <noscript><p>This page needs JavaScript. Please ask the concierge desk for your options.</p></noscript>
+  </div>
+</section>
 
-    <!-- Wish Upon A Fish -->
-    <div class="charter">
-      <div class="ch-index">02</div>
-      <div class="ch-body">
-        <h3 data-edit>Wish Upon A Fish Charters</h3>
-        <div class="ch-type" data-edit>Private Inshore / Nearshore · Capt. Ethan · Up to 6</div>
-        <p class="ch-desc" data-edit>A family-focused, high-action private trip aboard a 22′ Tidewater with Captain Ethan. Their 4-hour half-day is a light-tackle morning or afternoon departure for redfish, snook, and trout on the flats — or push nearshore for Spanish mackerel. License, live bait, and tackle all included.</p>
-        <div class="ch-meta">
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>4-hr half day · AM or PM</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>Up to 6 anglers</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>License + bait + tackle</span>
-        </div>
-      </div>
-      <div class="ch-price">
-        <div class="from">Half day, from</div>
-        <div class="amt">$600</div>
-        <div class="unit">per charter</div>
-        <div class="ch-book"><a href="https://www.wishuponafish.com/clearwater-fl-fishing-charter-rates" target="_blank" rel="noopener">View rates & book</a></div>
-      </div>
+<!-- ============ TRIP DAY ============ -->
+<section class="tripday" id="tripday">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker" data-edit>Your Day</div>
+      <h2 class="sec-title"><span data-edit>Weather, directions,</span> <em data-edit>and your calendar</em></h2>
     </div>
-
-    <!-- Hubbard's -->
-    <div class="charter">
-      <div class="ch-index">03</div>
-      <div class="ch-body">
-        <h3 data-edit>Hubbard's Marina</h3>
-        <div class="ch-type offshore" data-edit>True Deep Sea · Offshore Party Boat · Since 1928</div>
-        <p class="ch-desc" data-edit>The real offshore option. Their 5-hour half-day runs 9–12 miles out for grey snapper, porgies, and black sea bass — about 3 hours of fishing on a big, stable party boat out of John's Pass. Per-person pricing (not a private buyout), so it's the value pick for the deep blue water. ~40 min from the resort.</p>
-        <div class="ch-meta">
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5-hr half day · ~3 hrs fishing</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>9–12 miles offshore</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Rod rental $9.95</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Full galley aboard</span>
-        </div>
-      </div>
-      <div class="ch-price">
-        <div class="from">Per person</div>
-        <div class="amt">$84<small>.95</small></div>
-        <div class="unit">× 3 anglers ≈ $255</div>
-        <div class="ch-book"><a href="https://www.hubbardsmarina.com/half-day-fishing-trip/" target="_blank" rel="noopener">View trip & book</a></div>
-      </div>
-    </div>
+    <div class="day-grid" id="dayGrid"></div>
   </div>
 </section>
 
 <!-- ============ TRIP REEL ============ -->
-<section class="reel-sec" id="preview">
+<section class="reel-sec" id="preview" hidden>
   <div class="wrap reel-grid">
     <div class="sec-head">
       <div class="sec-kicker" data-edit>A Preview of Your Day</div>
@@ -1288,7 +1282,7 @@
         <div class="cap"><b>Clearwater Beach from above.</b> The pier, the palms, and Gulf Boulevard in the golden years.</div>
       </div>
     </div>
-    <p class="gallery-note" data-edit>Archival photography courtesy of the State Archives of Florida (Florida Memory) public-domain collections. Swap in any additional licensed image and it will sit right into the frame.</p>
+    <p class="gallery-note" data-edit>Archival photography courtesy of the State Archives of Florida (Florida Memory) public-domain collections.</p>
   </div>
 </section>
 
@@ -1296,29 +1290,17 @@
 <section class="bring">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-kicker" data-edit>Before You Board</div>
-      <h2 class="sec-title"><span data-edit>What's aboard,</span> <em data-edit>and what to pack</em></h2>
+      <div class="sec-kicker" data-edit id="packKicker">Before You Board</div>
+      <h2 class="sec-title"><span data-edit id="packA">What's aboard,</span> <em data-edit id="packB">and what to pack</em></h2>
     </div>
     <div class="bring-cols">
       <div class="bring-card">
-        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Included on your trip</h4>
-        <ul class="check-list incl">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span data-edit>Fishing license & permits — covered by the boat, no need to buy your own</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span data-edit>Bait — dead/cut bait provided; live bait available to purchase</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span data-edit>Rods, reels & tackle (private charters include; Hubbard's rents rods at $9.95)</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span data-edit>Experienced local captain & crew to bait, net, and guide</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg><span data-edit>Fish cleaning at the dock on return</span></li>
-        </ul>
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span id="inclHead">Included on your trip</span></h4>
+        <ul class="check-list incl" id="incl"></ul>
       </div>
       <div class="bring-card">
         <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>What to bring along</h4>
-        <ul class="check-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2"/></svg><span data-edit>Reef-safe sunscreen & a hat — the Gulf sun is stronger on the water</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span data-edit>Sunglasses (polarized) & a light layer for the ride out</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/></svg><span data-edit>Snacks & water (Hubbard's has a full galley with food & drinks aboard)</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-edit>Soft-soled, non-marking shoes and a small cooler for your catch</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg><span data-edit>Cash for crew gratuity & any onboard extras</span></li>
-        </ul>
+        <ul class="check-list" id="pack"></ul>
       </div>
     </div>
   </div>
@@ -1331,44 +1313,18 @@
       <div class="sec-kicker" data-edit>Good to Know</div>
       <h2 class="sec-title"><span data-edit>Questions,</span> <em data-edit>answered</em></h2>
     </div>
-    <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-q"><span class="qnum">Q1</span><span data-edit>What's the real difference between "inshore" and "deep sea"?</span><span class="plus"></span></button>
-        <div class="faq-a"><div class="faq-a-inner" data-edit>Inshore/nearshore trips stay in calmer bay and coastal waters close to land — great for redfish, snook, trout, and an easy, comfortable ride (Happy Hour, Wish Upon A Fish). Deep-sea/offshore runs 9+ miles into the Gulf for snapper, grouper, and larger species, on bigger, more stable boats (Hubbard's). Deep sea means more time traveling and potentially bigger swells, but access to the "blue water" fish.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q"><span class="qnum">Q2</span><span data-edit>Do we need fishing licenses?</span><span class="plus"></span></button>
-        <div class="faq-a"><div class="faq-a-inner" data-edit>No — all three operators include the required saltwater fishing license and permits in the trip. You just show up ready to fish.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q"><span class="qnum">Q3</span><span data-edit>How does the 15% hotel-guest rate work?</span><span class="plus"></span></button>
-        <div class="faq-a"><div class="faq-a-inner" data-edit>Happy Hour Charter extends a special rate to guests of partner hotels. Mention you're staying at Opal Sands when you call to book, and the concierge desk can confirm the guest pricing for your party. (Rate to be confirmed at booking.)</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q"><span class="qnum">Q4</span><span data-edit>What if the weather turns on July 7th?</span><span class="plus"></span></button>
-        <div class="faq-a"><div class="faq-a-inner" data-edit>All trips are weather-dependent. If a captain determines conditions are unsafe, trips are typically rescheduled or refunded. Note that Hubbard's online party-boat reservations are non-refundable except when they cancel for weather, mechanical, or minimum-fare reasons — so we'll watch the forecast with you as the date nears.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q"><span class="qnum">Q5</span><span data-edit>Is a private charter or a party boat better for three of us?</span><span class="plus"></span></button>
-        <div class="faq-a"><div class="faq-a-inner" data-edit>For three anglers wanting privacy and a tailored pace, a private inshore charter (Happy Hour or Wish Upon A Fish) is ideal — the boat is yours. If the goal is genuine offshore deep-sea fishing at the best per-person value, Hubbard's party boat is the pick. Tell us the priority and we'll book accordingly.</div></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q"><span class="qnum">Q6</span><span data-edit>Can we get our catch cooked?</span><span class="plus"></span></button>
-        <div class="faq-a"><div class="faq-a-inner" data-edit>Yes. Crews clean your catch at the dock, and several local restaurants will cook your fresh catch for you. Ask us and we'll arrange a "hook-and-cook" dinner reservation for the evening after your trip.</div></div>
-      </div>
-    </div>
+    <div class="faq-list" id="faqList"></div>
   </div>
 </section>
 
 <!-- ============ CONCIERGE CTA ============ -->
 <section class="concierge" id="concierge">
   <div class="wrap">
-    <h2><span data-edit>Ready to lock in</span> <em data-edit>July 7th?</em></h2>
-    <p data-edit>Tell us which boat feels right and we'll handle the reservation, timing, and any dinner plans for after. One call to the desk is all it takes.</p>
-    <a href="tel:7276152972" class="btn btn-gold">Call the concierge desk
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    </a>
-    <div class="concierge-sig" data-edit>With warm regards, Opal Sands Concierge<span>Le Clefs d'Or Service · Clearwater Beach</span></div>
+    <h2><span data-edit id="ctaA">Ready to lock in</span> <em data-edit id="ctaB">your day?</em></h2>
+    <p data-edit id="ctaText"></p>
+    <!-- Filled by tool/guest.js. The desk number is set once, in tool/catalog.js. -->
+    <div class="contact" id="contact"></div>
+    <div class="concierge-sig" data-edit><b id="sigName">With warm regards, Opal Sands Concierge</b><span>Les Clefs d'Or Service · Clearwater Beach</span></div>
   </div>
 </section>
 
@@ -1377,11 +1333,706 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand" data-edit>Opal Sands <span>·</span> Concierge</div>
-      <div class="foot-mono" data-edit>Curated for Sample Guest · July 7, 2026</div>
+      <div class="foot-mono" data-edit id="footFor"></div>
     </div>
-    <p class="disclaimer" data-edit>Rates, departure times, and inclusions are drawn from each operator's public information at the time of preparation and are subject to change; all details are confirmed directly with the operator at booking. Happy Hour Charter and Wish Upon A Fish offer private inshore/nearshore charters; Hubbard's Marina offers offshore deep-sea party-boat trips. Opal Sands Resort provides this reference as a guest courtesy and is not the booking party. Hotel-guest discount and any "preferred partner" designations to be verified by the concierge desk prior to guest communication. Vintage photography is drawn from the public-domain collections of the State Archives of Florida (Florida Memory).</p>
+    <p class="disclaimer" data-edit>Rates, departure times, and inclusions are drawn from each operator's public information at the time of preparation and are subject to change; all details are confirmed directly with the operator at booking. Opal Sands Resort provides this page as a guest courtesy and is not the booking party. Vintage photography is drawn from the public-domain collections of the State Archives of Florida (Florida Memory).</p>
   </div>
 </footer>
+
+<!-- ============ REQUEST ============ -->
+<dialog class="req" id="reqDialog" aria-labelledby="reqTitle">
+  <form id="reqForm">
+    <h2 id="reqTitle"></h2>
+    <div class="req-fields" id="reqFields"></div>
+    <p class="fine" id="reqHow"></p>
+    <div class="req-actions">
+      <button type="button" class="btn btn-navy" id="reqEmail">Email request</button>
+      <button type="button" class="btn btn-navy" id="reqText">Text request</button>
+      <button type="button" class="btn btn-line" id="reqCopy">Copy request</button>
+      <button type="button" class="btn btn-line" id="reqClose">Close</button>
+    </div>
+    <p class="req-done" id="reqDone" role="status" hidden></p>
+  </form>
+</dialog>
+
+<!-- GUEST TOOL START -->
+<script>
+/*
+ * CATALOG: every experience and operator, in one place.
+ * Prices change? Edit them here, then run:  python3 tool/build.py
+ *
+ * FAQ text can use {date}, and titles can use {count}. Both are filled in per guest.
+ * verify: what the desk should double-check before sending. Shown to the concierge, never to guests.
+ */
+var OpalCatalog = (function () {
+  'use strict';
+
+  var MARINA = 'Clearwater Beach Marina, 25 Causeway Blvd, Clearwater Beach, FL 33767';
+
+  // The concierge desk's own number. Settings on the desk page can override it.
+  var DESK_PHONE = '7274506265';
+
+  // ---------- operators' options ----------
+  var happyHour = {
+    id: 'happyhour', operator: 'Happy Hour Charter', name: 'Happy Hour Charter', featured: 'Concierge pick',
+    type: 'Private Inshore Charter · Up to 4 anglers', max: 4,
+    desc: "Our go-to for a relaxed, private morning on the water. Local captains, a premium boat that's yours alone, and calm inshore waters: the easy, comfortable choice for a group that wants the experience without the long offshore run. All permits, gear, and bait handled.",
+    chips: ['Half-day departures', 'Private · your group only', 'Permits + gear + bait'],
+    price: { from: 'Private, from', amount: 749, unit: 'per charter', guestRate: 'Guest rate: $637 *' },
+    slots: [{ label: 'Morning' }, { label: 'Afternoon' }], minutes: 240, arrive: 20,
+    dock: { name: '69 Bay Esplanade, Clearwater Beach', query: '69 Bay Esplanade, Clearwater Beach, FL 33767' },
+    phone: '7276152972', verify: 'Confirm the $749 price, the 15% guest rate and departure times by phone. No public rate page was found.'
+  };
+  var wish = {
+    id: 'wish', operator: 'Wish Upon A Fish Charters', name: 'Wish Upon A Fish Charters',
+    type: 'Private Inshore / Nearshore · Capt. Ethan · Up to 6', max: 6,
+    desc: 'A family-focused, high-action private trip aboard a 22′ Tidewater with Captain Ethan. A light-tackle half day for redfish, snook, and trout on the flats, or a push nearshore for Spanish mackerel. License, live bait, and tackle all included.',
+    chips: ['4-hr half day · AM or PM', 'Up to 6 anglers', 'License + bait + tackle'],
+    price: { from: 'Half day, from', amount: 600, unit: 'per charter' },
+    slots: [{ label: 'Morning' }, { label: 'Afternoon' }], minutes: 240, arrive: 15,
+    dock: { name: 'Clearwater-area ramp. The captain sends a GPS pin after booking', query: '' },
+    link: 'https://www.wishuponafish.com/clearwater-fl-fishing-charter-rates', verify: 'Confirm the $600 price. Their rate page shows prices only in an image.'
+  };
+  var hubbards = {
+    id: 'hubbards', operator: "Hubbard's Marina", name: "Hubbard's Marina", offshore: true,
+    type: 'True Deep Sea · Offshore Party Boat · Since 1928',
+    desc: "The real offshore option. The 5-hour half day runs 9 to 12 miles out for grey snapper, porgies, and black sea bass, with about 3 hours of fishing on a big, stable party boat out of John's Pass. Per-person pricing (not a private buyout), so it's the value pick for deep water. About 40 minutes from the resort.",
+    chips: ['5-hr half day · ~3 hrs fishing', '9–12 miles offshore', 'Rod rental $9.95', 'Food aboard'],
+    price: { from: 'Per adult', amount: 84.95, unit: 'per person', perPerson: true, note: 'Ages 3–11 $44.95 · 65+ $76.46' },
+    slots: [{ label: '8:00 AM', time: '08:00' }, { label: '1:00 PM (busy season only)', time: '13:00' }], minutes: 300, arrive: 60,
+    dock: { name: "Hubbard's Marina, John's Pass", query: '170 Johns Pass Boardwalk, Madeira Beach, FL 33708' },
+    phone: '7273931947', link: 'https://www.hubbardsmarina.com/half-day-fishing-trip/', verify: 'The 1:00 PM trip only opens when the morning boat fills.'
+  };
+
+  var saltCracker = 'Salt Cracker Fish Camp, 25 Causeway Blvd, Clearwater Beach';
+  function withDinner(o, boatLine) {
+    var c = {}; for (var k in o) c[k] = o[k];
+    c.id = o.id + '-cook';
+    c.name = o.name + ' + Salt Cracker dinner';
+    c.desc = boatLine + ' Afterwards, bring your cleaned catch to Salt Cracker Fish Camp at the marina and the kitchen will cook it for you.';
+    c.chips = o.chips.slice(0, 2).concat(['Dinner at Salt Cracker Fish Camp']);
+    c.price = { from: o.price.from, amount: o.price.amount, unit: o.price.unit, perPerson: o.price.perPerson, note: 'Trip only · dinner billed by the restaurant', guestRate: o.price.guestRate };
+    c.dinner = { name: 'Salt Cracker Fish Camp', phone: '7274426910', query: saltCracker };
+    c.verify = o.verify + ' Call Salt Cracker at (727) 442-6910 to confirm they will cook the catch that day, and the preparation fee.';
+    return c;
+  }
+
+  // ---------- shared page copy ----------
+  var boatPack = ["Reef-safe sunscreen and a hat, since the Gulf sun is stronger on the water", 'Polarized sunglasses and a light layer for the ride out', 'Soft-soled, non-marking shoes', 'Cash for crew gratuity and any onboard extras'];
+  var weatherFaq = ['What if the weather turns on {date}?', "All trips are weather-dependent. If a captain decides conditions are unsafe, trips are typically rescheduled or refunded, and each operator's own cancellation terms apply. We'll watch the forecast with you as the day nears."];
+
+  var experiences = [
+    {
+      id: 'fishing', label: 'Deep sea fishing', trip: 'Half Day', people: 'angler', reel: true, cta: 'Request this boat',
+      hero: ['Deep Sea', 'Awaits'], setting: 'A half day on the Gulf',
+      lede: "You asked about a half-day charter, so we've done the legwork. Here are the boats we trust for guests of Opal properties, with honest notes on which one fits the day you're picturing. Tell us your favorite and we'll handle the rest.",
+      title: ['{count} boats,', '{count} kinds of day'],
+      intro: "Not every \"fishing charter\" means the same water. We've sorted these by what you'll actually experience: a private, relaxed trip close to shore, or true offshore deep sea miles out.",
+      callout: ['A quick, honest note on "deep sea":', "True deep-sea (offshore) fishing means running 9 or more miles into the Gulf for snapper, grouper, and larger species. Hubbard's Marina runs genuine offshore trips. Happy Hour and Wish Upon A Fish are private inshore and nearshore charters: calmer water, closer in. Both are wonderful; they're just different days."],
+      included: ['Fishing license and permits, covered by the boat', "Bait (Hubbard's provides cut squid)", "Rods, reels and tackle on private charters; Hubbard's rents rods at $9.95", 'Experienced local captain and crew to bait, net, and guide'],
+      bring: boatPack.concat(['Snacks and water, plus a small cooler for your catch']),
+      faq: [
+        ['What\'s the real difference between "inshore" and "deep sea"?', 'Inshore and nearshore trips stay in calmer bay and coastal waters, great for redfish, snook, trout, and an easy ride. Offshore runs 9 or more miles into the Gulf for snapper, grouper, and larger species on bigger boats. It means more travel time and potentially bigger swells.'],
+        ['Do we need fishing licenses?', 'No. The boat covers the required saltwater fishing license. You just show up ready to fish.'],
+        ['How does the hotel-guest rate work?', "Happy Hour Charter has offered a special rate to guests of partner hotels. Rates marked * are confirmed by the concierge desk when we book for you."],
+        ['Can we keep a grouper?', 'It depends on the date. Several species, gag grouper included, have short open seasons. Your captain will know exactly what can be kept that day.'],
+        weatherFaq,
+        ['Can we get our catch cooked?', 'Yes. Ask us and we\'ll arrange a "hook-and-cook" dinner for the evening after your trip.']
+      ],
+      options: [happyHour, wish, hubbards]
+    },
+    {
+      id: 'dolphin', label: 'Dolphin cruise', trip: 'Dolphin Cruise', people: 'guest', cta: 'Request this cruise',
+      hero: ['Dolphins', 'Await'], setting: 'An easy cruise on the water',
+      lede: "The bottlenose dolphins off Clearwater Beach are wild, playful, and close by. We've picked the cruises that suit different kinds of days, so all you have to do is choose.",
+      title: ['{count} boats,', 'one very good view'],
+      intro: 'From a gentle narrated ride to a fast run with dolphins jumping in the wake. Both public boats leave from the marina, a short walk or trolley ride up the beach.',
+      included: ['Captain and crew who know where the dolphins feed', 'A narrated ride on Little Toot', 'Bottled water on Sea Screamer'],
+      bring: ["Sunscreen, a hat and sunglasses", 'A light layer for the breeze', 'A camera or phone with a wrist strap', 'Cash for drinks and crew gratuity'],
+      faq: [
+        ['Are we sure to see dolphins?', "They're wild animals, so no one can promise, but sightings here are very common. Ask us about each boat's policy if none appear."],
+        ['Is it good for young children?', 'Little Toot is the gentler ride. Sea Screamer is a speed boat, so expect wind, spray, and excitement.'],
+        ['When should we arrive?', 'Plan on 45 minutes before departure. Marina parking and ticketing take time.'],
+        weatherFaq
+      ],
+      options: [
+        { id: 'littletoot', operator: 'Little Toot Dolphin Adventure', name: 'Little Toot Dolphin Adventure', featured: 'Family favorite',
+          type: 'Narrated tugboat cruise · 1 hr 15 min', desc: 'A cheerful tugboat with a narrated ride through the harbor and out along the beach. The boat throws a rolling wake that dolphins love to surf.',
+          chips: ['1 hr 15 min', 'Narrated tour', 'Drinks for sale (cash)'], price: { from: 'Listed from', amount: 37, unit: 'per person', perPerson: true },
+          slots: [{ label: '11:00 AM', time: '11:00' }, { label: '1:00 PM', time: '13:00' }, { label: '3:00 PM', time: '15:00' }, { label: '5:00 PM (varies by season)', time: '17:00' }], minutes: 75, arrive: 45,
+          dock: { name: 'Clearwater Beach Marina', query: MARINA }, link: 'https://www.visitstpeteclearwater.com/profile/little-toot-dolphin-adventure/139598', verify: 'Listings show both $27 and $37 as the starting price. Confirm price and seasonal times.' },
+        { id: 'seascreamer', operator: 'Sea Screamer', name: 'Sea Screamer',
+          type: 'Speed boat cruise · About 1 hour', desc: 'The lively choice. A big, bright speed boat that runs out into the Gulf, with dolphins often leaping in the wake behind it. Expect spray.',
+          chips: ['About 1 hour', 'Fast and splashy', 'Bottled water included'], price: { from: 'Listed from', amount: 40, unit: 'per person', perPerson: true },
+          slots: [{ label: '10:00 AM', time: '10:00' }, { label: '12:00 PM', time: '12:00' }, { label: '2:00 PM', time: '14:00' }, { label: '4:00 PM', time: '16:00' }], minutes: 60, arrive: 45,
+          dock: { name: 'Clearwater Beach Marina', query: MARINA }, verify: 'Listings show both $30 and $40 as the starting price. Confirm before quoting.' },
+        { id: 'wish-dolphin', operator: 'Wish Upon A Fish Charters', name: 'Private dolphin tour with Capt. Ethan', max: 6,
+          type: 'Private boat · Up to 6 guests', desc: "Your own boat and captain, following the dolphins' daily routes through the bay and estuaries at your pace.",
+          chips: ['Private · your group only', 'Bay and estuaries'], price: { from: 'Private', text: 'On request' },
+          slots: [{ label: 'Morning' }, { label: 'Afternoon' }], minutes: 120, arrive: 15,
+          dock: { name: 'Clearwater-area ramp. The captain sends a GPS pin after booking', query: '' }, link: 'https://www.wishuponafish.com/clearwater-fl-fishing-charter-rates', verify: 'Get the price, length and party limit from Capt. Ethan.' }
+      ]
+    },
+    {
+      id: 'sunset', label: 'Sunset sail', trip: 'Sunset Sail', people: 'guest', cta: 'Request this sail', sunset: true,
+      hero: ['A Gulf Sunset', 'Awaits'], setting: 'An evening under sail',
+      lede: "The best seat for a Clearwater sunset is on the water. We've chosen the sails we'd pick for ourselves, so you can settle in and watch the sky do the work.",
+      title: ['{count} sails,', 'one golden hour'],
+      intro: 'Departure times follow the sun, so they shift through the year. We confirm the exact time when we book.',
+      included: ['Captain and crew', 'About two hours on the water aboard the schooner', 'The sunset, weather permitting'],
+      bring: ['A light jacket, since it cools quickly after sunset', 'Flat, soft-soled shoes', 'Sunglasses for the first hour', 'Cash for crew gratuity'],
+      faq: [
+        ['What time do we leave?', 'Usually around an hour or more before sunset. It changes through the year, so we confirm the exact time for {date} when we book.'],
+        ['What if it is cloudy?', 'Some of the best color comes with a few clouds. Boats still sail unless it is unsafe.'],
+        ['Can we plan something special?', "Of course. Tell us if it's an anniversary, a birthday, or a proposal and we'll plan around it."],
+        weatherFaq
+      ],
+      options: [
+        { id: 'schooner', operator: 'Schooner Clearwater', name: 'Schooner Clearwater', featured: 'Concierge pick',
+          type: 'Classic schooner · 2-hour sunset sail', desc: 'A tall, classic sailing ship and an unhurried two hours along the coast as the sun goes down. The romantic choice.',
+          chips: ['2 hours', 'Sails daily', 'Classic tall ship'], price: { from: 'Sunset sail', text: 'On request', note: 'Afternoon sail from $60 adult, $45 ages 5–12' },
+          slots: [{ label: 'Sunset departure' }], minutes: 120, arrive: 30,
+          dock: { name: 'Clearwater Beach Marina, west-end ticket booth', query: MARINA }, phone: '7273663667', link: 'https://schoonerclearwater.com', verify: 'Confirm the sunset fare and departure time. Online booking closes 2 hours before.' },
+        { id: 'kailani', operator: 'Kai Lani Catamaran', name: 'Kai Lani Catamaran',
+          type: 'Sailing catamaran · Public or private', desc: 'A wide, steady catamaran that slips under the Sand Key bridge and out along Clearwater Beach. Easygoing and family-friendly.',
+          chips: ['1 to 2 hours', 'Stable and roomy', 'Private trips available'], price: { from: 'Sunset cruise', text: 'On request' },
+          slots: [{ label: 'Sunset departure' }], minutes: 120, arrive: 30,
+          dock: { name: 'Clearwater Beach Marina', query: MARINA }, link: 'https://www.visitstpeteclearwater.com/profile/kai-lani-catamaran/138919', verify: 'Confirm fare, length and departure time.' },
+        { id: 'wish-sunset', operator: 'Wish Upon A Fish Charters', name: 'Private sunset cruise with Capt. Ethan', max: 6,
+          type: 'Private boat · Up to 6 guests', desc: "A quiet, private cruise through Clearwater's coastal waterways as the sun sets. Your group only.",
+          chips: ['Private · your group only', 'Coastal waterways'], price: { from: 'Private', text: 'On request' },
+          slots: [{ label: 'Sunset departure' }], minutes: 120, arrive: 15,
+          dock: { name: 'Clearwater-area ramp. The captain sends a GPS pin after booking', query: '' }, link: 'https://www.wishuponafish.com/clearwater-fl-fishing-charter-rates', verify: 'Get the price, length and party limit from Capt. Ethan.' }
+      ]
+    },
+    {
+      id: 'dining', label: 'Dining', trip: 'Dinner', people: 'guest', cta: 'Request this table', land: true,
+      hero: ['Your Table', 'Awaits'], setting: 'An evening by the Gulf',
+      lede: "From white-tablecloth Gulf views to fresh fish by the marina, these are the tables we recommend most. Pick one and a time, and we'll take care of the reservation.",
+      title: ['{count} tables,', '{count} kinds of evening'],
+      intro: 'Sorted by the kind of evening you have in mind. All are on Clearwater Beach.',
+      included: ['Your reservation, arranged by the concierge desk', 'Seating requests passed to the restaurant', 'Allergies and celebrations noted ahead of time'],
+      bring: ['Smart casual dress for SeaGuini and Caretta', 'A light layer for terrace seating', 'Any dietary notes, so we can tell the kitchen'],
+      faq: [
+        ['Can we sit outside?', "We'll always ask. Terrace tables depend on the weather and how busy the evening is."],
+        ['Do you handle allergies?', "Yes. Add them to your request and we'll pass them to the restaurant. Please mention them again to your server."],
+        ['Is there parking?', "Ask us about valet, the trolley, or a car, and we'll arrange what suits you."]
+      ],
+      options: [
+        { id: 'seaguini', operator: 'SeaGuini', name: 'SeaGuini at Opal Sands', featured: 'Right downstairs',
+          type: 'Gulf seafood · Italian and Mediterranean', desc: 'Our own restaurant, with housemade pasta, fresh Gulf seafood and big water views. No car needed.',
+          chips: ['Dinner 5–10 PM daily', 'On property'], price: { from: 'À la carte', text: 'See menu' },
+          slots: dinnerSlots(['17:30', '18:30', '19:30', '20:30']), minutes: 120, arrive: 5,
+          dock: { name: 'Opal Sands Resort, 430 S Gulfview Blvd', query: 'SeaGuini, 430 S Gulfview Blvd, Clearwater Beach, FL 33767' }, phone: '7274506236', link: 'https://www.opalcollection.com/opal-sands/restaurants/seaguini', verify: '' },
+        { id: 'caretta', operator: 'Caretta on the Gulf', name: 'Caretta on the Gulf',
+          type: 'American and Continental · At Sandpearl Resort', desc: 'A polished Gulf-front dining room at our sister resort, suited to anniversaries and long dinners.',
+          chips: ['Dinner 5:30–10 PM daily', 'Smart casual'], price: { from: 'À la carte', text: '$31–50', unit: 'typical per person' },
+          slots: dinnerSlots(['17:30', '18:30', '19:30', '20:30']), minutes: 120, arrive: 5,
+          dock: { name: 'Sandpearl Resort, 500 Mandalay Ave', query: 'Caretta on the Gulf, 500 Mandalay Ave, Clearwater Beach, FL 33767' }, link: 'https://www.opentable.com/r/caretta-on-the-gulf-at-the-sandpearl-resort', verify: 'OpenTable does not take bookings for Caretta. Call Sandpearl.' },
+        { id: 'saltcracker', operator: 'Salt Cracker Fish Camp', name: 'Salt Cracker Fish Camp',
+          type: 'Casual seafood · At the marina', desc: 'Relaxed, friendly and right by the boats. Fresh fish, oysters and easy seating for families.',
+          chips: ['Closes 9 PM Sun–Thu', 'Casual', 'Family friendly'], price: { from: 'À la carte', text: 'See menu' },
+          slots: dinnerSlots(['17:00', '18:00', '19:00', '20:00']), minutes: 90, arrive: 5,
+          dock: { name: '25 Causeway Blvd, Clearwater Beach', query: saltCracker }, phone: '7274426910', link: 'https://www.saltcrackerfishcamp.com/', verify: 'Check whether they take reservations for this party size.' }
+      ]
+    },
+    {
+      id: 'hookcook', label: 'Hook-and-cook dinner', trip: 'Hook & Cook', people: 'angler', reel: true, cta: 'Request this plan',
+      hero: ['Catch It.', 'We\'ll Plate It'], setting: 'Fish by day, feast by night',
+      lede: "Catch it in the morning, enjoy it at dinner. Choose your boat, and we'll line up a local kitchen to cook your catch the same evening.",
+      title: ['{count} boats,', 'one fresh dinner'],
+      intro: 'Each plan pairs a fishing trip with dinner at Salt Cracker Fish Camp, right by the marina on Clearwater Beach.',
+      callout: ['How it works:', "The crew can tell you what you're allowed to keep that day. Pack your catch in a cooler with ice, and bring it to the restaurant at the time we arrange. We confirm with the kitchen before your trip."],
+      included: ['Fishing license, covered by the boat', "Tackle on private charters; Hubbard's rents rods at $9.95", 'Your dinner table, arranged by the concierge desk'],
+      bring: boatPack.concat(['A cooler with ice to keep your catch fresh', 'A change of clothes for dinner']),
+      faq: [
+        ["What if we don't catch anything to keep?", 'Dinner still happens. The restaurant has its own fresh fish on the menu.'],
+        ['Can we keep a grouper?', 'It depends on the date. Several species have short open seasons, and your captain will know what can be kept.'],
+        ['What does the kitchen charge?', "Restaurants usually charge a preparation fee. We'll confirm it for you before the day."],
+        weatherFaq
+      ],
+      options: [
+        withDinner(happyHour, 'A relaxed, private inshore trip with a boat of your own.'),
+        withDinner(wish, 'A light-tackle private half day with Captain Ethan for redfish, snook, and trout.'),
+        withDinner(hubbards, "A 5-hour offshore trip from John's Pass, 9 to 12 miles out. Best on the 8:00 AM boat to leave time before dinner.")
+      ]
+    }
+  ];
+
+  function dinnerSlots(times) {
+    return times.map(function (t) {
+      var h = +t.slice(0, 2);
+      return { label: (h > 12 ? h - 12 : h) + t.slice(2) + ' PM', time: t };
+    });
+  }
+  function experience(id) { return experiences.filter(function (e) { return e.id === id; })[0] || null; }
+  function option(exp, id) { return exp ? exp.options.filter(function (o) { return o.id === id; })[0] || null : null; }
+  function operatorPhones() {
+    var out = {};
+    experiences.forEach(function (e) { e.options.forEach(function (o) { if (o.phone) out[o.phone] = o.operator; if (o.dinner) out[o.dinner.phone] = o.dinner.name; }); });
+    return out;
+  }
+  return { deskPhone: DESK_PHONE, experiences: experiences, experience: experience, option: option, operatorPhones: operatorPhones };
+})();
+if (typeof module !== 'undefined') module.exports = OpalCatalog;
+
+/*
+ * CORE: dates, private links, calendar files and forecast. Shared by the guest page and the desk.
+ */
+var OpalCore = (function () {
+  'use strict';
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  var LAT = 27.97, LON = -82.83; // Clearwater Beach
+
+  // ---------- dates ----------
+  // The weekday is always worked out from the date, never typed, so the two can't disagree.
+  function parseDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3], 12);
+    return d.getMonth() === +m[2] - 1 && d.getDate() === +m[3] ? d : null;
+  }
+  function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  // "Today" at the resort, whatever time zone the viewer's phone is in.
+  function today() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  }
+  function addDays(iso, n) { var d = parseDate(iso); d.setDate(d.getDate() + n); return toISO(d); }
+  function daysUntil(iso) { return Math.round((parseDate(iso) - parseDate(today())) / 864e5); }
+  function ordinal(n) { var t = n % 100; return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); }
+  function formatDate(iso, style) {
+    var d = parseDate(iso);
+    if (!d) return '';
+    var day = DAYS[d.getDay()], month = MONTHS[d.getMonth()];
+    if (style === 'short') return day.slice(0, 3) + ' · ' + month.slice(0, 3) + ' ' + d.getDate();
+    if (style === 'friendly') return month + ' ' + ordinal(d.getDate());
+    return day + ', ' + month + ' ' + d.getDate() + ', ' + d.getFullYear();
+  }
+  function formatTime(t) {
+    if (!validTime(t)) return '';
+    var h = +t.slice(0, 2);
+    return ((h % 12) || 12) + t.slice(2) + (h < 12 ? ' AM' : ' PM');
+  }
+  function validTime(t) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(t || ''); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function numberWord(n) { return NUMBERS[n] || String(n); }
+  function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function people(n, noun) { return n + ' ' + noun + (n === 1 ? '' : 's'); }
+
+  // US Eastern offset in hours: second Sunday of March to first Sunday of November is daylight time.
+  function easternOffset(iso) {
+    var d = parseDate(iso), y = d.getFullYear();
+    var start = new Date(y, 2, 1, 12); start.setDate(1 + (7 - start.getDay()) % 7 + 7);
+    var end = new Date(y, 10, 1, 12); end.setDate(1 + (7 - end.getDay()) % 7);
+    return d >= start && d < end ? -4 : -5;
+  }
+  // Sunset at Clearwater Beach (NOAA's short equation), within a minute or two.
+  function sunset(iso) {
+    var d = parseDate(iso);
+    if (!d) return '';
+    var n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 864e5);
+    var g = 2 * Math.PI / 365 * (n + 0.25), r = Math.PI / 180;
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(LAT * r) * Math.cos(dec)) - Math.tan(LAT * r) * Math.tan(dec)) / r;
+    var min = Math.round(720 - 4 * LON + 4 * ha - eq + 60 * easternOffset(iso));
+    return pad(Math.floor(min / 60)) + ':' + pad(min % 60);
+  }
+
+  // ---------- private links ----------
+  // Guest details travel after the "#". Browsers never send that part to the web server,
+  // so nothing about the guest is stored online. Anyone holding the link can still read it.
+  function encode(obj) {
+    var bytes = new TextEncoder().encode(JSON.stringify(obj)), s = '';
+    bytes.forEach(function (b) { s += String.fromCharCode(b); });
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decode(text) {
+    try {
+      var s = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
+      var o = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(s, function (c) { return c.charCodeAt(0); })));
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+    } catch (e) { return null; }
+  }
+  // Links can be edited by anyone, so every field is checked before it is used.
+  function str(v, max) { return typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max) : ''; }
+  function phone(v) { var d = String(v == null ? '' : v).replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return /^[2-9]\d{9}$/.test(d) ? d : ''; }
+  function email(v) { v = str(v, 120); return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v) ? v : ''; }
+  function party(v) { v = Math.floor(+v); return v >= 1 && v <= 99 ? v : 0; }
+  function ref(v) { return typeof v === 'string' && /^[A-Z0-9]{6}$/.test(v) ? v : ''; }
+  function isoDate(v) { return typeof v === 'string' && parseDate(v) ? v : ''; }
+
+  function cleanGuest(o) {
+    if (!o) return null;
+    var b = o.b && typeof o.b === 'object' ? { o: str(o.b.o, 30), t: validTime(o.b.t) ? o.b.t : '', c: str(o.b.c, 40) } : null;
+    return {
+      r: ref(o.r), n: str(o.n, 60), d: isoDate(o.d), p: party(o.p), x: str(o.x, 20),
+      o: Array.isArray(o.o) ? o.o.map(function (x) { return str(x, 30); }).slice(0, 10) : [],
+      m: str(o.m, 400), cn: str(o.cn, 60), cp: phone(o.cp), ct: phone(o.ct), ce: email(o.ce), b: b && b.o ? b : null
+    };
+  }
+  function cleanRequest(o) {
+    if (!o) return null;
+    var at = typeof o.at === 'number' && o.at > 1.7e12 && o.at < Date.now() + 864e5 ? Math.min(o.at, Date.now()) : Date.now();
+    return { r: ref(o.r), n: str(o.n, 60), d: isoDate(o.d), p: party(o.p), x: str(o.x, 20), o: str(o.o, 30), s: str(o.s, 40), alt: isoDate(o.alt), m: str(o.m, 400), at: at };
+  }
+  function newRef() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+    crypto.getRandomValues(new Uint8Array(6)).forEach(function (b) { out += chars[b % 32]; });
+    return out;
+  }
+  function fmtPhone(d) { return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); }
+
+  // ---------- maps ----------
+  function directions(query) {
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent('Opal Sands Resort, 430 S Gulfview Blvd, Clearwater Beach, FL 33767') + '&destination=' + encodeURIComponent(query);
+  }
+
+  // ---------- calendar ----------
+  // ev: {uid, title, date, time?, minutes?, location?, details?, alarms?: [minutes before]}. No time = all-day event.
+  function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function fold(line) { // calendar files allow at most 75 bytes per line
+    var out = '', len = 0, enc = new TextEncoder();
+    Array.from(line).forEach(function (ch) {
+      var n = enc.encode(ch).length;
+      if (len + n > 73) { out += '\r\n '; len = 1; }
+      out += ch; len += n;
+    });
+    return out;
+  }
+  function utcStamp(date, time, plus) {
+    var d = parseDate(date);
+    var ms = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), +time.slice(0, 2) - easternOffset(date), +time.slice(3) + (plus || 0));
+    return new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  }
+  function span(ev) {
+    if (ev.time) return [utcStamp(ev.date, ev.time), utcStamp(ev.date, ev.time, ev.minutes || 60)];
+    return [ev.date.replace(/-/g, ''), addDays(ev.date, 1).replace(/-/g, '')];
+  }
+  function ics(events) {
+    var now = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
+    var out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Opal Concierge//Guest Pages//EN', 'CALSCALE:GREGORIAN'];
+    events.forEach(function (ev) {
+      var s = span(ev), kind = ev.time ? ':' : ';VALUE=DATE:';
+      out.push('BEGIN:VEVENT', 'UID:' + ev.uid, 'DTSTAMP:' + now, 'DTSTART' + kind + s[0], 'DTEND' + kind + s[1], 'SUMMARY:' + icsText(ev.title));
+      if (ev.location) out.push('LOCATION:' + icsText(ev.location));
+      if (ev.details) out.push('DESCRIPTION:' + icsText(ev.details));
+      (ev.alarms || []).forEach(function (m) { out.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(ev.title), 'TRIGGER:-PT' + m + 'M', 'END:VALARM'); });
+      out.push('END:VEVENT');
+    });
+    out.push('END:VCALENDAR');
+    return out.map(fold).join('\r\n') + '\r\n';
+  }
+  function googleCalendar(ev) {
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.title) + '&dates=' + span(ev).join('/') +
+      '&location=' + encodeURIComponent(ev.location || '') + '&details=' + encodeURIComponent(ev.details || '');
+  }
+  function download(name, text, type) {
+    var a = document.createElement('a'), url = URL.createObjectURL(new Blob([text], { type: type }));
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  // ---------- forecast (Open-Meteo, free, no key; only the beach's coordinates are sent) ----------
+  var FORECAST_DAYS = 16;
+  var CODES = [[0, 'Clear'], [2, 'Partly cloudy'], [3, 'Overcast'], [48, 'Fog'], [57, 'Drizzle'], [67, 'Rain'], [77, 'Snow'], [82, 'Showers'], [86, 'Snow showers'], [99, 'Thunderstorms']];
+  function forecastUrl(iso) {
+    return 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max' +
+      '&temperature_unit=fahrenheit&wind_speed_unit=kn&timezone=America%2FNew_York&start_date=' + iso + '&end_date=' + iso;
+  }
+  function readForecast(json) {
+    var d = json && json.daily;
+    function n(k) { var v = d && Array.isArray(d[k]) ? d[k][0] : null; return typeof v === 'number' ? Math.round(v) : null; }
+    var code = n('weather_code'), hi = n('temperature_2m_max'), wind = n('wind_speed_10m_max');
+    if (hi === null || wind === null) return null;
+    var sky = code === null ? null : CODES.filter(function (c) { return code <= c[0]; })[0];
+    return { sky: sky ? sky[1] : 'Forecast', hi: hi, lo: n('temperature_2m_min'), rain: n('precipitation_probability_max'), wind: wind, gust: n('wind_gusts_10m_max'), storm: code !== null && code >= 95 };
+  }
+  // A plain-English reading, not a go/no-go call. The captain always decides.
+  function seaNote(f) {
+    if (f.storm) return 'Storms are possible. Your captain makes the final call.';
+    if (f.wind >= 20) return 'Windy. Small boats may stay in or reschedule.';
+    if (f.wind >= 14) return 'Breezy, so expect some chop on open water.';
+    return 'Light to moderate wind. Good conditions for most trips.';
+  }
+  function forecast(iso) {
+    var n = daysUntil(iso);
+    if (n < 0) return Promise.resolve({ state: 'past' });
+    if (n >= FORECAST_DAYS) return Promise.resolve({ state: 'early', from: addDays(iso, 1 - FORECAST_DAYS) });
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 8000);
+    return fetch(forecastUrl(iso), { signal: ctl.signal, referrerPolicy: 'no-referrer' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { var f = readForecast(j); return f ? { state: 'ok', f: f } : { state: 'error' }; })
+      .catch(function () { return { state: 'error' }; })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  // ---------- page building ----------
+  function el(tag, props, kids) { // text always goes in as text, never as HTML
+    var n = document.createElement(tag);
+    for (var k in props || {}) {
+      if (props[k] == null || props[k] === false) continue;
+      if (k === 'text') n.textContent = props[k];
+      else if (k === 'on') for (var e in props.on) n.addEventListener(e, props.on[e]);
+      else if (k === 'value') n.value = props[k];
+      else n.setAttribute(k, props[k] === true ? '' : props[k]);
+    }
+    [].concat(kids || []).forEach(function (c) { if (c != null && c !== false) n.append(c); });
+    return n;
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return oldCopy(text); });
+    return Promise.resolve(oldCopy(text));
+  }
+  function oldCopy(text) {
+    var t = el('textarea', { style: 'position:fixed;opacity:0' }); t.value = text;
+    (document.querySelector('dialog[open]') || document.body).append(t); t.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* reported by the caller */ }
+    t.remove(); return ok;
+  }
+
+  return {
+    parseDate: parseDate, toISO: toISO, today: today, addDays: addDays, daysUntil: daysUntil, formatDate: formatDate, formatTime: formatTime, validTime: validTime,
+    numberWord: numberWord, capital: capital, people: people, sunset: sunset, easternOffset: easternOffset,
+    encode: encode, decode: decode, cleanGuest: cleanGuest, cleanRequest: cleanRequest, newRef: newRef, phone: phone, email: email, party: party, fmtPhone: fmtPhone,
+    directions: directions, ics: ics, googleCalendar: googleCalendar, download: download,
+    forecast: forecast, readForecast: readForecast, seaNote: seaNote, forecastUrl: forecastUrl, el: el, copy: copy
+  };
+})();
+if (typeof module !== 'undefined') module.exports = OpalCore;
+
+/*
+ * GUEST PAGE: reads the private link and fills in the page. Needs catalog.js and core.js.
+ */
+(function () {
+  'use strict';
+  var C = OpalCore, el = C.el;
+  var hash = /^#g=([A-Za-z0-9_-]+)$/.exec(location.hash);
+  var g = C.cleanGuest(hash && C.decode(hash[1])) || C.cleanGuest({});
+  g.cp = g.cp || OpalCatalog.deskPhone;
+  var exp = OpalCatalog.experience(g.x) || OpalCatalog.experiences[0];
+  var booked = g.b && OpalCatalog.option(exp, g.b.o);
+  var options = booked ? [booked] : exp.options.filter(function (o) { return !g.o.length || g.o.indexOf(o.id) >= 0; });
+  if (!options.length) options = exp.options;
+
+  // the address can change to another guest's link without a reload
+  window.addEventListener('hashchange', function () { if (/^#g=/.test(location.hash)) location.reload(); });
+
+  function $(id) { return document.getElementById(id); }
+  function fill(s) { return s.replace('{date}', g.d ? C.formatDate(g.d, 'friendly') : 'the day'); }
+  function money(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function tel(d) { return 'tel:+1' + d; }
+  function edit(tag, cls, text) { return el(tag, { class: cls, 'data-edit': true, text: text }); }
+
+  // ---------- hero ----------
+  var title = exp.hero[0] + ' ' + exp.hero[1];
+  document.title = (booked ? 'Your ' + exp.trip : exp.label) + (g.n ? ' · Curated for ' + g.n : '') + ' · Opal Sands Resort';
+  $('heroA').textContent = exp.hero[0];
+  $('heroB').textContent = exp.hero[1] + (g.n ? ', ' + g.n : '');
+  $('heroSub').textContent = [g.p ? C.capital(C.numberWord(g.p)) + ' ' + exp.people + (g.p === 1 ? '' : 's') : '', exp.setting, g.d ? C.formatDate(g.d, 'friendly') : ''].filter(Boolean).join(' · ');
+  $('heroLede').textContent = booked ? "You're all set. Everything you need for the day is here: where to go, when to arrive, the forecast, and what to bring." : exp.lede;
+  if (g.m) $('heroNote').append(el('p', { class: 'guest-note', 'data-edit': true, text: g.m }));
+  var cta = $('heroCta');
+  cta.setAttribute('href', booked ? '#tripday' : '#charters');
+  cta.firstChild.textContent = booked ? 'See your trip details ' : 'View your options ';
+
+  function row(k, v) { return el('div', { class: 'res-row' }, [el('span', { class: 'k', text: k }), edit('span', 'v', v)]); }
+  var rows = $('resRows');
+  if (g.n) rows.append(row('Guest', g.n));
+  rows.append(row('Party', g.p ? C.people(g.p, exp.people === 'angler' ? 'Angler' : 'Guest') : 'Tell us'));
+  rows.append(row('Date', g.d ? C.formatDate(g.d, 'short') : 'You choose'));
+  rows.append(row('Trip', exp.trip));
+  if (booked) {
+    rows.append(row('With', booked.name));
+    if (g.b.t) rows.append(row(exp.land ? 'Time' : 'Departs', C.formatTime(g.b.t)));
+    if (g.b.c) rows.append(row('Confirmation', g.b.c));
+  }
+
+  // ---------- options ----------
+  var n = options.length;
+  function count(s) { return C.capital(s.replace('{count}', C.numberWord(n))); }
+  if (booked) $('optKicker').textContent = 'Your Booking';
+  $('optTitleA').textContent = booked ? 'Your plan,' : n === 1 ? 'One ' + exp.title[0].replace(/\{count\} (.*)s,$/, '$1') + ',' : count(exp.title[0]);
+  $('optTitleB').textContent = booked ? 'confirmed' : n === 1 ? 'picked for you' : exp.title[1].replace('{count}', C.numberWord(n));
+  $('optIntro').textContent = booked ? 'Booked for you by the concierge desk. If anything changes, let us know and we will take care of it.' : exp.intro;
+
+  options.forEach(function (o, i) {
+    var p = o.price, tooBig = o.max && g.p > o.max;
+    var price = el('div', { class: 'ch-price' }, [
+      el('div', { class: 'from', text: p.from }),
+      el('div', { class: 'amt' + (p.amount ? '' : ' amt-text'), text: p.amount ? money(p.amount) : p.text }),
+      p.unit && el('div', { class: 'unit', text: p.unit }),
+      p.perPerson && g.p > 1 && el('div', { class: 'unit', text: '× ' + g.p + ' adults ≈ ' + money(Math.round(p.amount * g.p)) }),
+      p.note && el('div', { class: 'price-note', text: p.note }),
+      p.guestRate && edit('div', 'save', p.guestRate)
+    ]);
+    if (!booked) price.append(el('div', { class: 'ch-req' }, el('button', { type: 'button', class: 'btn btn-navy', text: exp.cta, 'data-request': o.id, on: { click: function () { openRequest(o); } } })));
+    if (o.link) price.append(el('div', { class: 'ch-book' }, el('a', { href: o.link, target: '_blank', rel: 'noopener noreferrer', text: 'More about them' })));
+
+    var ribbon = booked ? 'Confirmed' : o.featured;
+    $('options').append(el('div', { class: 'charter' + (ribbon ? ' featured' : '') }, [
+      ribbon && el('div', { class: 'ribbon', text: ribbon }),
+      el('div', { class: 'ch-index', text: booked ? '✓' : '0' + (i + 1) }),
+      el('div', { class: 'ch-body' }, [
+        edit('h3', '', o.name),
+        edit('div', 'ch-type' + (o.offshore ? ' offshore' : ''), o.type),
+        edit('p', 'ch-desc', o.desc),
+        el('div', { class: 'ch-meta' }, o.chips.map(function (c) { return el('span', { class: 'chip', text: c }); })),
+        tooBig && !booked && el('p', { class: 'fit-note', text: 'This boat holds up to ' + o.max + '. For your party of ' + g.p + ', ask us about a second boat.' })
+      ]),
+      price
+    ]));
+  });
+  if (options.some(function (o) { return o.price.guestRate; })) $('options').append(el('p', { class: 'rate-note', text: '* Guest rate to be confirmed by the concierge desk when we book.' }));
+  if (exp.callout && !booked && (exp.id !== 'fishing' || n === exp.options.length)) {
+    $('calloutText').append(el('strong', { text: exp.callout[0] }), ' ' + exp.callout[1]);
+    $('callout').hidden = false;
+  }
+
+  // ---------- trip day ----------
+  var days = g.d ? C.daysUntil(g.d) : null;
+  function dayCard(title, kids) { return el('div', { class: 'day-card' }, [el('h3', { text: title })].concat(kids)); }
+  var weather = el('div', { 'aria-live': 'polite' }, el('p', { text: g.d ? 'Checking the forecast…' : 'Once you choose a date, the forecast for your day appears here.' }));
+  var marine = el('a', { class: 'day-link', href: 'https://www.weather.gov/tbw/marine', target: '_blank', rel: 'noopener noreferrer', text: 'Official marine forecast' });
+  $('dayGrid').append(dayCard('The forecast', [weather, marine]));
+
+  if (g.d) C.forecast(g.d).then(function (r) {
+    var f = r.f, kids;
+    if (r.state === 'ok') kids = [
+      el('p', { class: 'wx-main', text: f.sky + ', ' + f.hi + '°F' }),
+      el('ul', { class: 'wx' }, [
+        f.rain !== null && el('li', {}, [el('span', { text: 'Rain chance' }), el('b', { text: f.rain + '%' })]),
+        el('li', {}, [el('span', { text: 'Wind' }), el('b', { text: 'up to ' + f.wind + ' knots' })]),
+        f.gust !== null && el('li', {}, [el('span', { text: 'Gusts' }), el('b', { text: f.gust + ' knots' })])
+      ]),
+      el('p', { text: exp.land ? '' : C.seaNote(f) }),
+      el('p', { class: 'fine' }, ['Updated each time you open this page. Data: ', el('a', { href: 'https://open-meteo.com/', target: '_blank', rel: 'noopener noreferrer', text: 'Open-Meteo' })])
+    ];
+    else if (r.state === 'early') kids = [el('p', { text: "It's a little early to call. Open this page again from " + C.formatDate(r.from, 'friendly') + ' and the forecast for your day will be here.' })];
+    else if (r.state === 'past') kids = [el('p', { text: 'We hope it was a wonderful day.' })];
+    else kids = [el('p', { text: "The forecast isn't loading right now. Please try again shortly, or use the official forecast below." })];
+    if (exp.sunset || booked) kids.splice(1, 0, el('p', { text: 'Sunset is around ' + C.formatTime(C.sunset(g.d)) + '.' }));
+    weather.replaceChildren.apply(weather, kids);
+  });
+
+  var places = [];
+  options.forEach(function (o) {
+    [[exp.land ? o.name : o.operator, o.dock.name, o.dock.query], o.dinner && ['Dinner', o.dinner.name, o.dinner.query]].forEach(function (p) {
+      if (p && !places.some(function (q) { return q[1] === p[1] && q[0] === p[0]; })) places.push(p);
+    });
+  });
+  $('dayGrid').append(dayCard('Getting there', places.map(function (p) {
+    return el('div', { class: 'place' }, [el('b', { text: p[0] }), el('span', { text: p[1] }), p[2] && el('a', { class: 'day-link', href: C.directions(p[2]), target: '_blank', rel: 'noopener noreferrer', text: 'Directions from the resort' })]);
+  }).concat(booked && g.b.t ? [el('p', { class: 'arrive', text: 'Please arrive by ' + arriveBy(g.b.t, booked.arrive) + '.' })] : [])));
+
+  function arriveBy(t, minutes) {
+    var m = (+t.slice(0, 2) * 60 + +t.slice(3) - minutes + 1440) % 1440;
+    return C.formatTime(('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2));
+  }
+
+  var calKids;
+  if (g.d && days >= 0) {
+    var ev = {
+      uid: (g.r || 'PLAN') + '-trip@opal-concierge', title: booked ? booked.name : exp.label + ' (date on hold, not booked yet)', date: g.d,
+      time: booked ? g.b.t : '', minutes: booked ? booked.minutes : 0, location: booked ? booked.dock.query || booked.dock.name : 'Clearwater Beach, FL',
+      details: booked ? [g.b.t ? 'Please arrive by ' + arriveBy(g.b.t, booked.arrive) + '.' : 'The concierge desk will confirm your time.', g.b.c ? 'Confirmation: ' + g.b.c : '', g.cp ? 'Concierge: ' + C.fmtPhone(g.cp) : ''].filter(Boolean).join('\n') : 'Planned with the Opal Sands concierge desk.',
+      alarms: booked && g.b.t ? [1440, 120] : []
+    };
+    calKids = [
+      el('p', { text: C.formatDate(g.d) + (ev.time ? ' at ' + C.formatTime(ev.time) : '') }),
+      el('button', { type: 'button', class: 'btn btn-navy', id: 'icsBtn', text: 'Add to calendar', on: { click: function () { C.download('opal-' + exp.id + '-' + g.d + '.ics', C.ics([ev]), 'text/calendar'); } } }),
+      el('a', { class: 'day-link', href: C.googleCalendar(ev), target: '_blank', rel: 'noopener noreferrer', text: 'Use Google Calendar' }),
+      !booked && el('p', { class: 'fine', text: 'This holds the day in your calendar. Nothing is booked until we confirm.' })
+    ];
+  } else calKids = [el('p', { text: g.d ? 'This date has passed. Ask us about your next trip.' : 'Choose a date with us and you can add it to your calendar here.' })];
+  $('dayGrid').append(dayCard('Your calendar', calKids));
+  if (booked) $('charters').before($('tripday'));
+
+  // ---------- reel, packing list, questions ----------
+  $('preview').hidden = !exp.reel;
+  exp.included.forEach(function (t) { $('incl').append(el('li', {}, edit('span', '', t))); });
+  exp.bring.forEach(function (t) { $('pack').append(el('li', {}, edit('span', '', t))); });
+  if (exp.land) { $('packA').textContent = 'What we handle,'; $('packB').textContent = 'and what to know'; $('packKicker').textContent = 'Before You Go'; $('inclHead').textContent = 'Taken care of'; }
+  exp.faq.forEach(function (f, i) {
+    $('faqList').append(el('div', { class: 'faq-item' }, [
+      el('button', { type: 'button', class: 'faq-q' }, [el('span', { class: 'qnum', text: 'Q' + (i + 1) }), edit('span', '', fill(f[0])), el('span', { class: 'plus' })]),
+      el('div', { class: 'faq-a' }, edit('div', 'faq-a-inner', fill(f[1])))
+    ]));
+  });
+
+  // ---------- concierge ----------
+  $('ctaA').textContent = booked ? 'Anything else' : 'Ready to lock in';
+  $('ctaB').textContent = booked ? 'we can arrange?' : g.d ? C.formatDate(g.d, 'friendly') + '?' : 'your day?';
+  $('ctaText').textContent = booked ? 'A dinner table, a ride to the dock, a cooler for the catch: just ask.' : "Tell us which one feels right and we'll handle the reservation, the timing, and any plans for after.";
+  $('contact').append(el('a', { class: 'btn btn-gold', href: tel(g.cp), id: 'callDesk', text: 'Call the concierge desk · ' + C.fmtPhone(g.cp) }));
+  if (g.ct) $('contact').append(el('a', { class: 'btn btn-ghost', href: 'sms:+1' + g.ct, text: 'Text us' }));
+  if (g.ce) $('contact').append(el('a', { class: 'btn btn-ghost', href: 'mailto:' + g.ce, text: 'Email us' }));
+  if (g.cn) $('sigName').textContent = 'With warm regards, ' + g.cn;
+  $('footFor').textContent = g.n ? 'Curated for ' + g.n + (g.d ? ' · ' + C.formatDate(g.d) : '') : 'Opal Sands Concierge';
+
+  // ---------- request dialog ----------
+  var dlg = $('reqDialog'), form = $('reqForm'), current = null;
+  function field(label, input) { return el('label', { class: 'rq-field' }, [el('span', { text: label }), input]); }
+
+  function openRequest(o) {
+    current = o;
+    $('reqTitle').textContent = o.name;
+    var min = C.today();
+    $('reqFields').replaceChildren.apply($('reqFields'), [
+      !g.n && field('Your name', el('input', { name: 'n', required: true, maxlength: 60, autocomplete: 'name' })),
+      !g.d && field('Date', el('input', { name: 'd', type: 'date', required: true, min: min })),
+      !g.p && field('Party size', el('input', { name: 'p', type: 'number', min: 1, max: 99, required: true, inputmode: 'numeric' })),
+      field(exp.land ? 'Preferred time' : 'Preferred departure', el('select', { name: 's' }, o.slots.map(function (s) { return el('option', { text: s.label }); }).concat([el('option', { text: 'Flexible' })]))),
+      field('Backup date (optional)', el('input', { name: 'alt', type: 'date', min: min })),
+      field('Anything we should know? (optional)', el('textarea', { name: 'm', rows: 3, maxlength: 300, placeholder: exp.land ? 'Allergies, a celebration, seating' : 'Ages, experience, a celebration' }))
+    ].filter(Boolean));
+    $('reqDone').hidden = true;
+    $('reqHow').textContent = g.ce || g.ct ? 'This opens a message to the concierge desk with everything filled in. Press send to deliver it.' : 'Copy your request to share with us, or call the concierge desk at ' + C.fmtPhone(g.cp) + '.';
+    dlg.showModal();
+  }
+
+  function compose() {
+    var d = new FormData(form), r = {
+      r: g.r, n: g.n || String(d.get('n') || ''), d: g.d || d.get('d') || '', p: g.p || +d.get('p'), x: exp.id, o: current.id,
+      s: d.get('s') || '', alt: d.get('alt') || '', m: String(d.get('m') || '').trim(), at: Date.now()
+    };
+    var log = location.protocol === 'file:' ? '' : new URL('desk.html', location.href.split('#')[0].split('?')[0]).href + '#r=' + C.encode(r);
+    return {
+      subject: 'Request: ' + current.name + ' for ' + r.n + ', ' + C.formatDate(r.d, 'friendly'),
+      body: ['Hello, I would like to request:', '', current.name, C.formatDate(r.d) + ', ' + r.s, 'Party of ' + r.p + ', ' + r.n,
+        r.alt ? 'Backup date: ' + C.formatDate(r.alt) : null, r.m ? 'Note: ' + r.m : null, r.r ? 'Reference: ' + r.r : null, '',
+        log ? 'For the concierge desk, open to log this request:' : null, log || null].filter(function (x) { return x !== null; }).join('\n')
+    };
+  }
+  function done(text) { $('reqDone').textContent = text; $('reqDone').hidden = false; }
+
+  $('reqEmail').hidden = !g.ce; $('reqText').hidden = !g.ct;
+  $('reqEmail').addEventListener('click', function () {
+    if (!form.reportValidity()) return;
+    var m = compose();
+    location.href = 'mailto:' + g.ce + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body.replace(/\n/g, '\r\n'));
+    done('Your email app should be open. Press send there to deliver your request. If nothing opened, use Copy request.');
+  });
+  $('reqText').addEventListener('click', function () {
+    if (!form.reportValidity()) return;
+    location.href = 'sms:+1' + g.ct + '?&body=' + encodeURIComponent(compose().body);
+    done('Your messages app should be open. Press send there to deliver your request. If nothing opened, use Copy request.');
+  });
+  $('reqCopy').addEventListener('click', function () {
+    if (!form.reportValidity()) return;
+    C.copy(compose().body).then(function (ok) { done(ok ? 'Copied. Share it with the concierge desk to deliver your request.' : "We couldn't copy that. Please call or visit the concierge desk."); });
+  });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  $('reqClose').addEventListener('click', function () { dlg.close(); });
+
+  // Page editing is for staff only: guests never see the button. Open index.html?edit to use it.
+  $('editFab').hidden = !/[?&]edit\b/.test(location.search);
+})();
+</script>
+<!-- GUEST TOOL END -->
 
 <script>
 (function(){

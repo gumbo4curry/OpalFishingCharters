@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concierge Desk · Opal Sands</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0E2A47;--deep:#081B30;--teal:#1F6F7E;--teal-soft:#E3EFF0;--gold:#C8A95B;--ivory:#F8F4EC;--ink:#12212F;--mute:#526475;--line:#DDD5C4;--warn:#8A4B12;
+    --display:'Fraunces',Georgia,serif;--body:'DM Sans',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{font:16px/1.5 var(--body);color:var(--ink);background:var(--ivory)}
+  h1,h2,h3{font-family:var(--display);font-weight:500;color:var(--navy);line-height:1.2}
+  h2{font-size:1.6rem} h3{font-size:1.15rem}
+  a{color:var(--teal)}
+  :focus-visible{outline:3px solid #4BA7B8;outline-offset:2px}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .bar{background:var(--deep);color:var(--ivory)}
+  .bar .in{max-width:1120px;margin:0 auto;padding:16px 24px 0;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:flex-end;justify-content:space-between}
+  .bar h1{color:var(--ivory);font-size:1.3rem;padding-bottom:14px}
+  nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+  nav button{background:none;border:none;border-bottom:3px solid transparent;color:#C9D3DC;padding:10px 14px 13px;cursor:pointer;white-space:nowrap}
+  nav button:hover{color:#fff}
+  nav button[aria-current]{color:#fff;border-color:var(--gold)}
+  main{max-width:1120px;margin:0 auto;padding:32px 24px 80px}
+  .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-weight:500;text-decoration:none;cursor:pointer}
+  .btn:hover{background:#1B4168}
+  .btn.line{background:transparent;color:var(--navy);border-color:#9AA7B2}
+  .btn.line:hover{background:#fff}
+  .btn.small{min-height:38px;padding:5px 13px;font-size:.92rem}
+  .btn.danger{border-color:#B4483A;color:#9A3326;background:transparent}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+  .notice{background:#FFF7E3;border:1px solid #E6D3A0;border-radius:12px;padding:14px 18px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+  .mute{color:var(--mute)} .small{font-size:.9rem}
+  .err{color:#9A3326;font-weight:500}
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .form .full{grid-column:1/-1}
+  .f{display:grid;gap:5px;align-content:start}
+  .f>span,legend{font-weight:500;color:var(--navy);font-size:.95rem}
+  .f small{color:var(--mute);font-size:.86rem}
+  input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid #9AA7B2;border-radius:9px;background:#fff;font-size:16px}
+  fieldset{border:none;display:grid;gap:8px} legend{margin-bottom:6px}
+  .pick{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+  .pick:has(:checked){border-color:var(--teal);background:var(--teal-soft)}
+  .pick input{width:18px;height:18px;margin-top:3px;accent-color:var(--teal)}
+  .pick small{grid-column:2;color:var(--mute)} .pick small.err{color:var(--warn)}
+  .build{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+  .ready{display:grid;gap:14px}
+  .linkbox{overflow-wrap:anywhere;background:var(--ivory);border-radius:9px;padding:10px 12px;font-size:.84rem;max-height:92px;overflow:auto}
+  .tasks{list-style:none;display:grid;gap:10px}
+  .tasks li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;align-items:center}
+  .tasks b{color:var(--navy)} .due{font-size:.9rem;color:var(--mute);white-space:nowrap} .due.now{color:var(--warn);font-weight:600}
+  .sect{margin-top:30px} .sect h3{margin-bottom:12px}
+  .empty{padding:40px 24px;text-align:center;display:grid;gap:14px;justify-items:center}
+  .tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+  table{width:100%;border-collapse:collapse;font-size:.96rem}
+  th{text-align:left;font-weight:500;color:var(--mute);font-size:.88rem;padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 16px;border-bottom:1px solid #EDE7DA;vertical-align:middle} tr:last-child td{border-bottom:none}
+  td .btn,td:nth-child(3){white-space:nowrap} td:nth-child(2){min-width:130px}
+  .name{background:none;border:none;padding:6px 0;font-weight:600;color:var(--navy);text-decoration:underline;text-decoration-color:#B9C4CD;text-underline-offset:3px;cursor:pointer;text-align:left}
+  .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.86rem;font-weight:500;background:#ECE8DE;color:#3E4B57;white-space:nowrap}
+  .tag.requested{background:#FBE9C6;color:#6B420B} .tag.booked{background:#D5E9EC;color:#174F5A} .tag.completed{background:#DCEBDD;color:#23562F}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px} .filters input{max-width:260px} .filters select{width:auto}
+  .tiles{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:14px}
+  .tile{padding:20px;border-left:1px solid var(--line)} .tile:first-child{border-left:none}
+  .tile .v{font-size:1.65rem;font-weight:600;color:var(--navy);line-height:1.2;margin:4px 0} .tile p{font-size:.86rem;color:var(--mute)} .tile .k{font-weight:500;font-size:.92rem;color:var(--ink)}
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+  .bars{display:grid;gap:12px;margin-top:16px}
+  .bars .b{display:grid;grid-template-columns:minmax(90px,38%) 1fr;gap:12px;align-items:center;font-size:.94rem}
+  .track{display:flex;align-items:center;gap:8px;border-left:1px solid #9AA7B2;min-height:22px}
+  .fill{height:18px;background:var(--teal);border-radius:0 4px 4px 0}
+  .track span{font-weight:600;font-size:.92rem}
+  dialog{border:none;border-radius:16px;margin:auto;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--ivory);color:var(--ink);box-shadow:0 24px 70px -20px rgba(8,27,48,.6)}
+  dialog::backdrop{background:rgba(8,27,48,.55)}
+  .dl{padding:26px;display:grid;gap:22px} .dl .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+  .dl section{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 20px;border-radius:10px;width:max-content;max-width:calc(100vw - 32px);z-index:50}
+  @media(max-width:860px){.build,.charts{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tile{border-left:none;border-top:1px solid var(--line)}.tile:first-child{border-top:none;grid-column:1/-1}}
+  @media(max-width:560px){main{padding:24px 16px 80px}.bar .in{padding:14px 16px 0}.form{grid-template-columns:1fr}.panel{padding:18px}.tasks li{grid-template-columns:1fr auto}.tasks .what{grid-column:1/-1}nav button{padding:10px 10px 13px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <h1>Concierge Desk</h1>
+  <nav id="nav" aria-label="Sections">
+    <button data-tab="today">Today</button><button data-tab="new">New guest page</button><button data-tab="guests">Guests</button><button data-tab="kpis">KPIs</button><button data-tab="settings">Settings</button>
+  </nav>
+</div></header>
+<main id="main"></main>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<!-- DESK TOOL START -->
+<script>
+/*
+ * CATALOG: every experience and operator, in one place.
+ * Prices change? Edit them here, then run:  python3 tool/build.py
+ *
+ * FAQ text can use {date}, and titles can use {count}. Both are filled in per guest.
+ * verify: what the desk should double-check before sending. Shown to the concierge, never to guests.
+ */
+var OpalCatalog = (function () {
+  'use strict';
+
+  var MARINA = 'Clearwater Beach Marina, 25 Causeway Blvd, Clearwater Beach, FL 33767';
+
+  // The concierge desk's own number. Settings on the desk page can override it.
+  var DESK_PHONE = '7274506265';
+
+  // ---------- operators' options ----------
+  var happyHour = {
+    id: 'happyhour', operator: 'Happy Hour Charter', name: 'Happy Hour Charter', featured: 'Concierge pick',
+    type: 'Private Inshore Charter · Up to 4 anglers', max: 4,
+    desc: "Our go-to for a relaxed, private morning on the water. Local captains, a premium boat that's yours alone, and calm inshore waters: the easy, comfortable choice for a group that wants the experience without the long offshore run. All permits, gear, and bait handled.",
+    chips: ['Half-day departures', 'Private · your group only', 'Permits + gear + bait'],
+    price: { from: 'Private, from', amount: 749, unit: 'per charter', guestRate: 'Guest rate: $637 *' },
+    slots: [{ label: 'Morning' }, { label: 'Afternoon' }], minutes: 240, arrive: 20,
+    dock: { name: '69 Bay Esplanade, Clearwater Beach', query: '69 Bay Esplanade, Clearwater Beach, FL 33767' },
+    phone: '7276152972', verify: 'Confirm the $749 price, the 15% guest rate and departure times by phone. No public rate page was found.'
+  };
+  var wish = {
+    id: 'wish', operator: 'Wish Upon A Fish Charters', name: 'Wish Upon A Fish Charters',
+    type: 'Private Inshore / Nearshore · Capt. Ethan · Up to 6', max: 6,
+    desc: 'A family-focused, high-action private trip aboard a 22′ Tidewater with Captain Ethan. A light-tackle half day for redfish, snook, and trout on the flats, or a push nearshore for Spanish mackerel. License, live bait, and tackle all included.',
+    chips: ['4-hr half day · AM or PM', 'Up to 6 anglers', 'License + bait + tackle'],
+    price: { from: 'Half day, from', amount: 600, unit: 'per charter' },
+    slots: [{ label: 'Morning' }, { label: 'Afternoon' }], minutes: 240, arrive: 15,
+    dock: { name: 'Clearwater-area ramp. The captain sends a GPS pin after booking', query: '' },
+    link: 'https://www.wishuponafish.com/clearwater-fl-fishing-charter-rates', verify: 'Confirm the $600 price. Their rate page shows prices only in an image.'
+  };
+  var hubbards = {
+    id: 'hubbards', operator: "Hubbard's Marina", name: "Hubbard's Marina", offshore: true,
+    type: 'True Deep Sea · Offshore Party Boat · Since 1928',
+    desc: "The real offshore option. The 5-hour half day runs 9 to 12 miles out for grey snapper, porgies, and black sea bass, with about 3 hours of fishing on a big, stable party boat out of John's Pass. Per-person pricing (not a private buyout), so it's the value pick for deep water. About 40 minutes from the resort.",
+    chips: ['5-hr half day · ~3 hrs fishing', '9–12 miles offshore', 'Rod rental $9.95', 'Food aboard'],
+    price: { from: 'Per adult', amount: 84.95, unit: 'per person', perPerson: true, note: 'Ages 3–11 $44.95 · 65+ $76.46' },
+    slots: [{ label: '8:00 AM', time: '08:00' }, { label: '1:00 PM (busy season only)', time: '13:00' }], minutes: 300, arrive: 60,
+    dock: { name: "Hubbard's Marina, John's Pass", query: '170 Johns Pass Boardwalk, Madeira Beach, FL 33708' },
+    phone: '7273931947', link: 'https://www.hubbardsmarina.com/half-day-fishing-trip/', verify: 'The 1:00 PM trip only opens when the morning boat fills.'
+  };
+
+  var saltCracker = 'Salt Cracker Fish Camp, 25 Causeway Blvd, Clearwater Beach';
+  function withDinner(o, boatLine) {
+    var c = {}; for (var k in o) c[k] = o[k];
+    c.id = o.id + '-cook';
+    c.name = o.name + ' + Salt Cracker dinner';
+    c.desc = boatLine + ' Afterwards, bring your cleaned catch to Salt Cracker Fish Camp at the marina and the kitchen will cook it for you.';
+    c.chips = o.chips.slice(0, 2).concat(['Dinner at Salt Cracker Fish Camp']);
+    c.price = { from: o.price.from, amount: o.price.amount, unit: o.price.unit, perPerson: o.price.perPerson, note: 'Trip only · dinner billed by the restaurant', guestRate: o.price.guestRate };
+    c.dinner = { name: 'Salt Cracker Fish Camp', phone: '7274426910', query: saltCracker };
+    c.verify = o.verify + ' Call Salt Cracker at (727) 442-6910 to confirm they will cook the catch that day, and the preparation fee.';
+    return c;
+  }
+
+  // ---------- shared page copy ----------
+  var boatPack = ["Reef-safe sunscreen and a hat, since the Gulf sun is stronger on the water", 'Polarized sunglasses and a light layer for the ride out', 'Soft-soled, non-marking shoes', 'Cash for crew gratuity and any onboard extras'];
+  var weatherFaq = ['What if the weather turns on {date}?', "All trips are weather-dependent. If a captain decides conditions are unsafe, trips are typically rescheduled or refunded, and each operator's own cancellation terms apply. We'll watch the forecast with you as the day nears."];
+
+  var experiences = [
+    {
+      id: 'fishing', label: 'Deep sea fishing', trip: 'Half Day', people: 'angler', reel: true, cta: 'Request this boat',
+      hero: ['Deep Sea', 'Awaits'], setting: 'A half day on the Gulf',
+      lede: "You asked about a half-day charter, so we've done the legwork. Here are the boats we trust for guests of Opal properties, with honest notes on which one fits the day you're picturing. Tell us your favorite and we'll handle the rest.",
+      title: ['{count} boats,', '{count} kinds of day'],
+      intro: "Not every \"fishing charter\" means the same water. We've sorted these by what you'll actually experience: a private, relaxed trip close to shore, or true offshore deep sea miles out.",
+      callout: ['A quick, honest note on "deep sea":', "True deep-sea (offshore) fishing means running 9 or more miles into the Gulf for snapper, grouper, and larger species. Hubbard's Marina runs genuine offshore trips. Happy Hour and Wish Upon A Fish are private inshore and nearshore charters: calmer water, closer in. Both are wonderful; they're just different days."],
+      included: ['Fishing license and permits, covered by the boat', "Bait (Hubbard's provides cut squid)", "Rods, reels and tackle on private charters; Hubbard's rents rods at $9.95", 'Experienced local captain and crew to bait, net, and guide'],
+      bring: boatPack.concat(['Snacks and water, plus a small cooler for your catch']),
+      faq: [
+        ['What\'s the real difference between "inshore" and "deep sea"?', 'Inshore and nearshore trips stay in calmer bay and coastal waters, great for redfish, snook, trout, and an easy ride. Offshore runs 9 or more miles into the Gulf for snapper, grouper, and larger species on bigger boats. It means more travel time and potentially bigger swells.'],
+        ['Do we need fishing licenses?', 'No. The boat covers the required saltwater fishing license. You just show up ready to fish.'],
+        ['How does the hotel-guest rate work?', "Happy Hour Charter has offered a special rate to guests of partner hotels. Rates marked * are confirmed by the concierge desk when we book for you."],
+        ['Can we keep a grouper?', 'It depends on the date. Several species, gag grouper included, have short open seasons. Your captain will know exactly what can be kept that day.'],
+        weatherFaq,
+        ['Can we get our catch cooked?', 'Yes. Ask us and we\'ll arrange a "hook-and-cook" dinner for the evening after your trip.']
+      ],
+      options: [happyHour, wish, hubbards]
+    },
+    {
+      id: 'dolphin', label: 'Dolphin cruise', trip: 'Dolphin Cruise', people: 'guest', cta: 'Request this cruise',
+      hero: ['Dolphins', 'Await'], setting: 'An easy cruise on the water',
+      lede: "The bottlenose dolphins off Clearwater Beach are wild, playful, and close by. We've picked the cruises that suit different kinds of days, so all you have to do is choose.",
+      title: ['{count} boats,', 'one very good view'],
+      intro: 'From a gentle narrated ride to a fast run with dolphins jumping in the wake. Both public boats leave from the marina, a short walk or trolley ride up the beach.',
+      included: ['Captain and crew who know where the dolphins feed', 'A narrated ride on Little Toot', 'Bottled water on Sea Screamer'],
+      bring: ["Sunscreen, a hat and sunglasses", 'A light layer for the breeze', 'A camera or phone with a wrist strap', 'Cash for drinks and crew gratuity'],
+      faq: [
+        ['Are we sure to see dolphins?', "They're wild animals, so no one can promise, but sightings here are very common. Ask us about each boat's policy if none appear."],
+        ['Is it good for young children?', 'Little Toot is the gentler ride. Sea Screamer is a speed boat, so expect wind, spray, and excitement.'],
+        ['When should we arrive?', 'Plan on 45 minutes before departure. Marina parking and ticketing take time.'],
+        weatherFaq
+      ],
+      options: [
+        { id: 'littletoot', operator: 'Little Toot Dolphin Adventure', name: 'Little Toot Dolphin Adventure', featured: 'Family favorite',
+          type: 'Narrated tugboat cruise · 1 hr 15 min', desc: 'A cheerful tugboat with a narrated ride through the harbor and out along the beach. The boat throws a rolling wake that dolphins love to surf.',
+          chips: ['1 hr 15 min', 'Narrated tour', 'Drinks for sale (cash)'], price: { from: 'Listed from', amount: 37, unit: 'per person', perPerson: true },
+          slots: [{ label: '11:00 AM', time: '11:00' }, { label: '1:00 PM', time: '13:00' }, { label: '3:00 PM', time: '15:00' }, { label: '5:00 PM (varies by season)', time: '17:00' }], minutes: 75, arrive: 45,
+          dock: { name: 'Clearwater Beach Marina', query: MARINA }, link: 'https://www.visitstpeteclearwater.com/profile/little-toot-dolphin-adventure/139598', verify: 'Listings show both $27 and $37 as the starting price. Confirm price and seasonal times.' },
+        { id: 'seascreamer', operator: 'Sea Screamer', name: 'Sea Screamer',
+          type: 'Speed boat cruise · About 1 hour', desc: 'The lively choice. A big, bright speed boat that runs out into the Gulf, with dolphins often leaping in the wake behind it. Expect spray.',
+          chips: ['About 1 hour', 'Fast and splashy', 'Bottled water included'], price: { from: 'Listed from', amount: 40, unit: 'per person', perPerson: true },
+          slots: [{ label: '10:00 AM', time: '10:00' }, { label: '12:00 PM', time: '12:00' }, { label: '2:00 PM', time: '14:00' }, { label: '4:00 PM', time: '16:00' }], minutes: 60, arrive: 45,
+          dock: { name: 'Clearwater Beach Marina', query: MARINA }, verify: 'Listings show both $30 and $40 as the starting price. Confirm before quoting.' },
+        { id: 'wish-dolphin', operator: 'Wish Upon A Fish Charters', name: 'Private dolphin tour with Capt. Ethan', max: 6,
+          type: 'Private boat · Up to 6 guests', desc: "Your own boat and captain, following the dolphins' daily routes through the bay and estuaries at your pace.",
+          chips: ['Private · your group only', 'Bay and estuaries'], price: { from: 'Private', text: 'On request' },
+          slots: [{ label: 'Morning' }, { label: 'Afternoon' }], minutes: 120, arrive: 15,
+          dock: { name: 'Clearwater-area ramp. The captain sends a GPS pin after booking', query: '' }, link: 'https://www.wishuponafish.com/clearwater-fl-fishing-charter-rates', verify: 'Get the price, length and party limit from Capt. Ethan.' }
+      ]
+    },
+    {
+      id: 'sunset', label: 'Sunset sail', trip: 'Sunset Sail', people: 'guest', cta: 'Request this sail', sunset: true,
+      hero: ['A Gulf Sunset', 'Awaits'], setting: 'An evening under sail',
+      lede: "The best seat for a Clearwater sunset is on the water. We've chosen the sails we'd pick for ourselves, so you can settle in and watch the sky do the work.",
+      title: ['{count} sails,', 'one golden hour'],
+      intro: 'Departure times follow the sun, so they shift through the year. We confirm the exact time when we book.',
+      included: ['Captain and crew', 'About two hours on the water aboard the schooner', 'The sunset, weather permitting'],
+      bring: ['A light jacket, since it cools quickly after sunset', 'Flat, soft-soled shoes', 'Sunglasses for the first hour', 'Cash for crew gratuity'],
+      faq: [
+        ['What time do we leave?', 'Usually around an hour or more before sunset. It changes through the year, so we confirm the exact time for {date} when we book.'],
+        ['What if it is cloudy?', 'Some of the best color comes with a few clouds. Boats still sail unless it is unsafe.'],
+        ['Can we plan something special?', "Of course. Tell us if it's an anniversary, a birthday, or a proposal and we'll plan around it."],
+        weatherFaq
+      ],
+      options: [
+        { id: 'schooner', operator: 'Schooner Clearwater', name: 'Schooner Clearwater', featured: 'Concierge pick',
+          type: 'Classic schooner · 2-hour sunset sail', desc: 'A tall, classic sailing ship and an unhurried two hours along the coast as the sun goes down. The romantic choice.',
+          chips: ['2 hours', 'Sails daily', 'Classic tall ship'], price: { from: 'Sunset sail', text: 'On request', note: 'Afternoon sail from $60 adult, $45 ages 5–12' },
+          slots: [{ label: 'Sunset departure' }], minutes: 120, arrive: 30,
+          dock: { name: 'Clearwater Beach Marina, west-end ticket booth', query: MARINA }, phone: '7273663667', link: 'https://schoonerclearwater.com', verify: 'Confirm the sunset fare and departure time. Online booking closes 2 hours before.' },
+        { id: 'kailani', operator: 'Kai Lani Catamaran', name: 'Kai Lani Catamaran',
+          type: 'Sailing catamaran · Public or private', desc: 'A wide, steady catamaran that slips under the Sand Key bridge and out along Clearwater Beach. Easygoing and family-friendly.',
+          chips: ['1 to 2 hours', 'Stable and roomy', 'Private trips available'], price: { from: 'Sunset cruise', text: 'On request' },
+          slots: [{ label: 'Sunset departure' }], minutes: 120, arrive: 30,
+          dock: { name: 'Clearwater Beach Marina', query: MARINA }, link: 'https://www.visitstpeteclearwater.com/profile/kai-lani-catamaran/138919', verify: 'Confirm fare, length and departure time.' },
+        { id: 'wish-sunset', operator: 'Wish Upon A Fish Charters', name: 'Private sunset cruise with Capt. Ethan', max: 6,
+          type: 'Private boat · Up to 6 guests', desc: "A quiet, private cruise through Clearwater's coastal waterways as the sun sets. Your group only.",
+          chips: ['Private · your group only', 'Coastal waterways'], price: { from: 'Private', text: 'On request' },
+          slots: [{ label: 'Sunset departure' }], minutes: 120, arrive: 15,
+          dock: { name: 'Clearwater-area ramp. The captain sends a GPS pin after booking', query: '' }, link: 'https://www.wishuponafish.com/clearwater-fl-fishing-charter-rates', verify: 'Get the price, length and party limit from Capt. Ethan.' }
+      ]
+    },
+    {
+      id: 'dining', label: 'Dining', trip: 'Dinner', people: 'guest', cta: 'Request this table', land: true,
+      hero: ['Your Table', 'Awaits'], setting: 'An evening by the Gulf',
+      lede: "From white-tablecloth Gulf views to fresh fish by the marina, these are the tables we recommend most. Pick one and a time, and we'll take care of the reservation.",
+      title: ['{count} tables,', '{count} kinds of evening'],
+      intro: 'Sorted by the kind of evening you have in mind. All are on Clearwater Beach.',
+      included: ['Your reservation, arranged by the concierge desk', 'Seating requests passed to the restaurant', 'Allergies and celebrations noted ahead of time'],
+      bring: ['Smart casual dress for SeaGuini and Caretta', 'A light layer for terrace seating', 'Any dietary notes, so we can tell the kitchen'],
+      faq: [
+        ['Can we sit outside?', "We'll always ask. Terrace tables depend on the weather and how busy the evening is."],
+        ['Do you handle allergies?', "Yes. Add them to your request and we'll pass them to the restaurant. Please mention them again to your server."],
+        ['Is there parking?', "Ask us about valet, the trolley, or a car, and we'll arrange what suits you."]
+      ],
+      options: [
+        { id: 'seaguini', operator: 'SeaGuini', name: 'SeaGuini at Opal Sands', featured: 'Right downstairs',
+          type: 'Gulf seafood · Italian and Mediterranean', desc: 'Our own restaurant, with housemade pasta, fresh Gulf seafood and big water views. No car needed.',
+          chips: ['Dinner 5–10 PM daily', 'On property'], price: { from: 'À la carte', text: 'See menu' },
+          slots: dinnerSlots(['17:30', '18:30', '19:30', '20:30']), minutes: 120, arrive: 5,
+          dock: { name: 'Opal Sands Resort, 430 S Gulfview Blvd', query: 'SeaGuini, 430 S Gulfview Blvd, Clearwater Beach, FL 33767' }, phone: '7274506236', link: 'https://www.opalcollection.com/opal-sands/restaurants/seaguini', verify: '' },
+        { id: 'caretta', operator: 'Caretta on the Gulf', name: 'Caretta on the Gulf',
+          type: 'American and Continental · At Sandpearl Resort', desc: 'A polished Gulf-front dining room at our sister resort, suited to anniversaries and long dinners.',
+          chips: ['Dinner 5:30–10 PM daily', 'Smart casual'], price: { from: 'À la carte', text: '$31–50', unit: 'typical per person' },
+          slots: dinnerSlots(['17:30', '18:30', '19:30', '20:30']), minutes: 120, arrive: 5,
+          dock: { name: 'Sandpearl Resort, 500 Mandalay Ave', query: 'Caretta on the Gulf, 500 Mandalay Ave, Clearwater Beach, FL 33767' }, link: 'https://www.opentable.com/r/caretta-on-the-gulf-at-the-sandpearl-resort', verify: 'OpenTable does not take bookings for Caretta. Call Sandpearl.' },
+        { id: 'saltcracker', operator: 'Salt Cracker Fish Camp', name: 'Salt Cracker Fish Camp',
+          type: 'Casual seafood · At the marina', desc: 'Relaxed, friendly and right by the boats. Fresh fish, oysters and easy seating for families.',
+          chips: ['Closes 9 PM Sun–Thu', 'Casual', 'Family friendly'], price: { from: 'À la carte', text: 'See menu' },
+          slots: dinnerSlots(['17:00', '18:00', '19:00', '20:00']), minutes: 90, arrive: 5,
+          dock: { name: '25 Causeway Blvd, Clearwater Beach', query: saltCracker }, phone: '7274426910', link: 'https://www.saltcrackerfishcamp.com/', verify: 'Check whether they take reservations for this party size.' }
+      ]
+    },
+    {
+      id: 'hookcook', label: 'Hook-and-cook dinner', trip: 'Hook & Cook', people: 'angler', reel: true, cta: 'Request this plan',
+      hero: ['Catch It.', 'We\'ll Plate It'], setting: 'Fish by day, feast by night',
+      lede: "Catch it in the morning, enjoy it at dinner. Choose your boat, and we'll line up a local kitchen to cook your catch the same evening.",
+      title: ['{count} boats,', 'one fresh dinner'],
+      intro: 'Each plan pairs a fishing trip with dinner at Salt Cracker Fish Camp, right by the marina on Clearwater Beach.',
+      callout: ['How it works:', "The crew can tell you what you're allowed to keep that day. Pack your catch in a cooler with ice, and bring it to the restaurant at the time we arrange. We confirm with the kitchen before your trip."],
+      included: ['Fishing license, covered by the boat', "Tackle on private charters; Hubbard's rents rods at $9.95", 'Your dinner table, arranged by the concierge desk'],
+      bring: boatPack.concat(['A cooler with ice to keep your catch fresh', 'A change of clothes for dinner']),
+      faq: [
+        ["What if we don't catch anything to keep?", 'Dinner still happens. The restaurant has its own fresh fish on the menu.'],
+        ['Can we keep a grouper?', 'It depends on the date. Several species have short open seasons, and your captain will know what can be kept.'],
+        ['What does the kitchen charge?', "Restaurants usually charge a preparation fee. We'll confirm it for you before the day."],
+        weatherFaq
+      ],
+      options: [
+        withDinner(happyHour, 'A relaxed, private inshore trip with a boat of your own.'),
+        withDinner(wish, 'A light-tackle private half day with Captain Ethan for redfish, snook, and trout.'),
+        withDinner(hubbards, "A 5-hour offshore trip from John's Pass, 9 to 12 miles out. Best on the 8:00 AM boat to leave time before dinner.")
+      ]
+    }
+  ];
+
+  function dinnerSlots(times) {
+    return times.map(function (t) {
+      var h = +t.slice(0, 2);
+      return { label: (h > 12 ? h - 12 : h) + t.slice(2) + ' PM', time: t };
+    });
+  }
+  function experience(id) { return experiences.filter(function (e) { return e.id === id; })[0] || null; }
+  function option(exp, id) { return exp ? exp.options.filter(function (o) { return o.id === id; })[0] || null : null; }
+  function operatorPhones() {
+    var out = {};
+    experiences.forEach(function (e) { e.options.forEach(function (o) { if (o.phone) out[o.phone] = o.operator; if (o.dinner) out[o.dinner.phone] = o.dinner.name; }); });
+    return out;
+  }
+  return { deskPhone: DESK_PHONE, experiences: experiences, experience: experience, option: option, operatorPhones: operatorPhones };
+})();
+if (typeof module !== 'undefined') module.exports = OpalCatalog;
+
+/*
+ * CORE: dates, private links, calendar files and forecast. Shared by the guest page and the desk.
+ */
+var OpalCore = (function () {
+  'use strict';
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  var LAT = 27.97, LON = -82.83; // Clearwater Beach
+
+  // ---------- dates ----------
+  // The weekday is always worked out from the date, never typed, so the two can't disagree.
+  function parseDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3], 12);
+    return d.getMonth() === +m[2] - 1 && d.getDate() === +m[3] ? d : null;
+  }
+  function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  // "Today" at the resort, whatever time zone the viewer's phone is in.
+  function today() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  }
+  function addDays(iso, n) { var d = parseDate(iso); d.setDate(d.getDate() + n); return toISO(d); }
+  function daysUntil(iso) { return Math.round((parseDate(iso) - parseDate(today())) / 864e5); }
+  function ordinal(n) { var t = n % 100; return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); }
+  function formatDate(iso, style) {
+    var d = parseDate(iso);
+    if (!d) return '';
+    var day = DAYS[d.getDay()], month = MONTHS[d.getMonth()];
+    if (style === 'short') return day.slice(0, 3) + ' · ' + month.slice(0, 3) + ' ' + d.getDate();
+    if (style === 'friendly') return month + ' ' + ordinal(d.getDate());
+    return day + ', ' + month + ' ' + d.getDate() + ', ' + d.getFullYear();
+  }
+  function formatTime(t) {
+    if (!validTime(t)) return '';
+    var h = +t.slice(0, 2);
+    return ((h % 12) || 12) + t.slice(2) + (h < 12 ? ' AM' : ' PM');
+  }
+  function validTime(t) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(t || ''); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function numberWord(n) { return NUMBERS[n] || String(n); }
+  function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function people(n, noun) { return n + ' ' + noun + (n === 1 ? '' : 's'); }
+
+  // US Eastern offset in hours: second Sunday of March to first Sunday of November is daylight time.
+  function easternOffset(iso) {
+    var d = parseDate(iso), y = d.getFullYear();
+    var start = new Date(y, 2, 1, 12); start.setDate(1 + (7 - start.getDay()) % 7 + 7);
+    var end = new Date(y, 10, 1, 12); end.setDate(1 + (7 - end.getDay()) % 7);
+    return d >= start && d < end ? -4 : -5;
+  }
+  // Sunset at Clearwater Beach (NOAA's short equation), within a minute or two.
+  function sunset(iso) {
+    var d = parseDate(iso);
+    if (!d) return '';
+    var n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 864e5);
+    var g = 2 * Math.PI / 365 * (n + 0.25), r = Math.PI / 180;
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(LAT * r) * Math.cos(dec)) - Math.tan(LAT * r) * Math.tan(dec)) / r;
+    var min = Math.round(720 - 4 * LON + 4 * ha - eq + 60 * easternOffset(iso));
+    return pad(Math.floor(min / 60)) + ':' + pad(min % 60);
+  }
+
+  // ---------- private links ----------
+  // Guest details travel after the "#". Browsers never send that part to the web server,
+  // so nothing about the guest is stored online. Anyone holding the link can still read it.
+  function encode(obj) {
+    var bytes = new TextEncoder().encode(JSON.stringify(obj)), s = '';
+    bytes.forEach(function (b) { s += String.fromCharCode(b); });
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decode(text) {
+    try {
+      var s = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
+      var o = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(s, function (c) { return c.charCodeAt(0); })));
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+    } catch (e) { return null; }
+  }
+  // Links can be edited by anyone, so every field is checked before it is used.
+  function str(v, max) { return typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max) : ''; }
+  function phone(v) { var d = String(v == null ? '' : v).replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return /^[2-9]\d{9}$/.test(d) ? d : ''; }
+  function email(v) { v = str(v, 120); return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v) ? v : ''; }
+  function party(v) { v = Math.floor(+v); return v >= 1 && v <= 99 ? v : 0; }
+  function ref(v) { return typeof v === 'string' && /^[A-Z0-9]{6}$/.test(v) ? v : ''; }
+  function isoDate(v) { return typeof v === 'string' && parseDate(v) ? v : ''; }
+
+  function cleanGuest(o) {
+    if (!o) return null;
+    var b = o.b && typeof o.b === 'object' ? { o: str(o.b.o, 30), t: validTime(o.b.t) ? o.b.t : '', c: str(o.b.c, 40) } : null;
+    return {
+      r: ref(o.r), n: str(o.n, 60), d: isoDate(o.d), p: party(o.p), x: str(o.x, 20),
+      o: Array.isArray(o.o) ? o.o.map(function (x) { return str(x, 30); }).slice(0, 10) : [],
+      m: str(o.m, 400), cn: str(o.cn, 60), cp: phone(o.cp), ct: phone(o.ct), ce: email(o.ce), b: b && b.o ? b : null
+    };
+  }
+  function cleanRequest(o) {
+    if (!o) return null;
+    var at = typeof o.at === 'number' && o.at > 1.7e12 && o.at < Date.now() + 864e5 ? Math.min(o.at, Date.now()) : Date.now();
+    return { r: ref(o.r), n: str(o.n, 60), d: isoDate(o.d), p: party(o.p), x: str(o.x, 20), o: str(o.o, 30), s: str(o.s, 40), alt: isoDate(o.alt), m: str(o.m, 400), at: at };
+  }
+  function newRef() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+    crypto.getRandomValues(new Uint8Array(6)).forEach(function (b) { out += chars[b % 32]; });
+    return out;
+  }
+  function fmtPhone(d) { return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); }
+
+  // ---------- maps ----------
+  function directions(query) {
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent('Opal Sands Resort, 430 S Gulfview Blvd, Clearwater Beach, FL 33767') + '&destination=' + encodeURIComponent(query);
+  }
+
+  // ---------- calendar ----------
+  // ev: {uid, title, date, time?, minutes?, location?, details?, alarms?: [minutes before]}. No time = all-day event.
+  function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function fold(line) { // calendar files allow at most 75 bytes per line
+    var out = '', len = 0, enc = new TextEncoder();
+    Array.from(line).forEach(function (ch) {
+      var n = enc.encode(ch).length;
+      if (len + n > 73) { out += '\r\n '; len = 1; }
+      out += ch; len += n;
+    });
+    return out;
+  }
+  function utcStamp(date, time, plus) {
+    var d = parseDate(date);
+    var ms = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), +time.slice(0, 2) - easternOffset(date), +time.slice(3) + (plus || 0));
+    return new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  }
+  function span(ev) {
+    if (ev.time) return [utcStamp(ev.date, ev.time), utcStamp(ev.date, ev.time, ev.minutes || 60)];
+    return [ev.date.replace(/-/g, ''), addDays(ev.date, 1).replace(/-/g, '')];
+  }
+  function ics(events) {
+    var now = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
+    var out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Opal Concierge//Guest Pages//EN', 'CALSCALE:GREGORIAN'];
+    events.forEach(function (ev) {
+      var s = span(ev), kind = ev.time ? ':' : ';VALUE=DATE:';
+      out.push('BEGIN:VEVENT', 'UID:' + ev.uid, 'DTSTAMP:' + now, 'DTSTART' + kind + s[0], 'DTEND' + kind + s[1], 'SUMMARY:' + icsText(ev.title));
+      if (ev.location) out.push('LOCATION:' + icsText(ev.location));
+      if (ev.details) out.push('DESCRIPTION:' + icsText(ev.details));
+      (ev.alarms || []).forEach(function (m) { out.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(ev.title), 'TRIGGER:-PT' + m + 'M', 'END:VALARM'); });
+      out.push('END:VEVENT');
+    });
+    out.push('END:VCALENDAR');
+    return out.map(fold).join('\r\n') + '\r\n';
+  }
+  function googleCalendar(ev) {
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.title) + '&dates=' + span(ev).join('/') +
+      '&location=' + encodeURIComponent(ev.location || '') + '&details=' + encodeURIComponent(ev.details || '');
+  }
+  function download(name, text, type) {
+    var a = document.createElement('a'), url = URL.createObjectURL(new Blob([text], { type: type }));
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  // ---------- forecast (Open-Meteo, free, no key; only the beach's coordinates are sent) ----------
+  var FORECAST_DAYS = 16;
+  var CODES = [[0, 'Clear'], [2, 'Partly cloudy'], [3, 'Overcast'], [48, 'Fog'], [57, 'Drizzle'], [67, 'Rain'], [77, 'Snow'], [82, 'Showers'], [86, 'Snow showers'], [99, 'Thunderstorms']];
+  function forecastUrl(iso) {
+    return 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max' +
+      '&temperature_unit=fahrenheit&wind_speed_unit=kn&timezone=America%2FNew_York&start_date=' + iso + '&end_date=' + iso;
+  }
+  function readForecast(json) {
+    var d = json && json.daily;
+    function n(k) { var v = d && Array.isArray(d[k]) ? d[k][0] : null; return typeof v === 'number' ? Math.round(v) : null; }
+    var code = n('weather_code'), hi = n('temperature_2m_max'), wind = n('wind_speed_10m_max');
+    if (hi === null || wind === null) return null;
+    var sky = code === null ? null : CODES.filter(function (c) { return code <= c[0]; })[0];
+    return { sky: sky ? sky[1] : 'Forecast', hi: hi, lo: n('temperature_2m_min'), rain: n('precipitation_probability_max'), wind: wind, gust: n('wind_gusts_10m_max'), storm: code !== null && code >= 95 };
+  }
+  // A plain-English reading, not a go/no-go call. The captain always decides.
+  function seaNote(f) {
+    if (f.storm) return 'Storms are possible. Your captain makes the final call.';
+    if (f.wind >= 20) return 'Windy. Small boats may stay in or reschedule.';
+    if (f.wind >= 14) return 'Breezy, so expect some chop on open water.';
+    return 'Light to moderate wind. Good conditions for most trips.';
+  }
+  function forecast(iso) {
+    var n = daysUntil(iso);
+    if (n < 0) return Promise.resolve({ state: 'past' });
+    if (n >= FORECAST_DAYS) return Promise.resolve({ state: 'early', from: addDays(iso, 1 - FORECAST_DAYS) });
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 8000);
+    return fetch(forecastUrl(iso), { signal: ctl.signal, referrerPolicy: 'no-referrer' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { var f = readForecast(j); return f ? { state: 'ok', f: f } : { state: 'error' }; })
+      .catch(function () { return { state: 'error' }; })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  // ---------- page building ----------
+  function el(tag, props, kids) { // text always goes in as text, never as HTML
+    var n = document.createElement(tag);
+    for (var k in props || {}) {
+      if (props[k] == null || props[k] === false) continue;
+      if (k === 'text') n.textContent = props[k];
+      else if (k === 'on') for (var e in props.on) n.addEventListener(e, props.on[e]);
+      else if (k === 'value') n.value = props[k];
+      else n.setAttribute(k, props[k] === true ? '' : props[k]);
+    }
+    [].concat(kids || []).forEach(function (c) { if (c != null && c !== false) n.append(c); });
+    return n;
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return oldCopy(text); });
+    return Promise.resolve(oldCopy(text));
+  }
+  function oldCopy(text) {
+    var t = el('textarea', { style: 'position:fixed;opacity:0' }); t.value = text;
+    (document.querySelector('dialog[open]') || document.body).append(t); t.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* reported by the caller */ }
+    t.remove(); return ok;
+  }
+
+  return {
+    parseDate: parseDate, toISO: toISO, today: today, addDays: addDays, daysUntil: daysUntil, formatDate: formatDate, formatTime: formatTime, validTime: validTime,
+    numberWord: numberWord, capital: capital, people: people, sunset: sunset, easternOffset: easternOffset,
+    encode: encode, decode: decode, cleanGuest: cleanGuest, cleanRequest: cleanRequest, newRef: newRef, phone: phone, email: email, party: party, fmtPhone: fmtPhone,
+    directions: directions, ics: ics, googleCalendar: googleCalendar, download: download,
+    forecast: forecast, readForecast: readForecast, seaNote: seaNote, forecastUrl: forecastUrl, el: el, copy: copy
+  };
+})();
+if (typeof module !== 'undefined') module.exports = OpalCore;
+
+/*
+ * KPIs and reminders. Pure functions: guests in, numbers out, so they are easy to test.
+ */
+var OpalKpi = (function () {
+  'use strict';
+  var STAGES = ['sent', 'viewed', 'requested', 'booked', 'completed'];
+  var LABELS = { sent: 'Sent', viewed: 'Viewed', requested: 'Requested', booked: 'Booked', completed: 'Completed', closed: "Didn't book" };
+  var HOUR = 36e5, DAY = 24 * HOUR;
+
+  function median(a) {
+    if (!a.length) return null;
+    a = a.slice().sort(function (x, y) { return x - y; });
+    var m = a.length >> 1;
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+  // Furthest stage a guest reached. A guest who booked counts as viewed and requested too.
+  function reached(g) {
+    for (var i = STAGES.length - 1; i > 0; i--) if (g.t[STAGES[i]]) return i;
+    return 0;
+  }
+  // Moves a guest to a stage. Going back clears the later stamps, so a mis-click can't skew the numbers.
+  function setStage(g, stage, now) {
+    if (stage === 'closed') { g.t.closed = now; g.status = stage; return g; }
+    delete g.t.closed;
+    var i = STAGES.indexOf(stage);
+    STAGES.forEach(function (s, j) { if (j > i) delete g.t[s]; });
+    if (!g.t[stage]) g.t[stage] = now;
+    g.status = stage;
+    return g;
+  }
+  function gaps(list, from, to) {
+    return list.filter(function (g) { return g.t[from] && g.t[to] && g.t[to] >= g.t[from]; }).map(function (g) { return g.t[to] - g.t[from]; });
+  }
+  function summary(guests, since) {
+    var list = guests.filter(function (g) { return g.t.sent >= (since || 0); });
+    var booked = list.filter(function (g) { return g.t.booked; });
+    var ops = {};
+    booked.forEach(function (g) { var k = g.operator || 'Not recorded'; ops[k] = (ops[k] || 0) + 1; });
+    var timed = list.filter(function (g) { return g.seconds > 0; });
+    return {
+      sent: list.length, booked: booked.length,
+      conversion: list.length ? booked.length / list.length : null,
+      reply: median(gaps(list, 'asked', 'sent')),       // guest asked -> page sent
+      confirm: median(gaps(list, 'requested', 'booked')), // guest requested -> booked
+      minutes: timed.length ? timed.reduce(function (s, g) { return s + g.seconds; }, 0) / timed.length / 60 : null,
+      funnel: STAGES.map(function (s, i) { return { stage: s, label: LABELS[s], count: list.filter(function (g) { return reached(g) >= i; }).length }; }),
+      operators: Object.keys(ops).map(function (k) { return { label: k, count: ops[k] }; }).sort(function (a, b) { return b.count - a.count || (a.label < b.label ? -1 : 1); })
+    };
+  }
+
+  // What needs doing. today is YYYY-MM-DD at the resort; addDays comes from core.js.
+  function reminders(guests, today, now, addDays) {
+    var out = [];
+    guests.forEach(function (g) {
+      function add(key, due, text) { if (!(g.done && g.done[key])) out.push({ id: g.id, key: key, due: due, name: g.name, text: text }); }
+      var op = g.operator || 'the operator';
+      if (g.status === 'requested') add('confirm-' + g.t.requested, today, 'Book ' + (g.requestName || 'their request') + ' and confirm with the guest');
+      if ((g.status === 'sent' || g.status === 'viewed')) {
+        if (g.date && g.date < today) add('passed', today, 'Trip date has passed without a booking. Close it out');
+        else if (now - g.t.sent > DAY) add('nudge', today, 'No request yet. Check in with the guest');
+      }
+      if (g.status === 'booked' && g.date) {
+        if (g.date >= today) {
+          add('reconfirm', addDays(g.date, -1), 'Reconfirm with ' + op);
+          add('tripday', addDays(g.date, -1), 'Send the guest their trip-day link');
+        }
+        add('followup', addDays(g.date, 1), 'Ask how it went, then mark completed');
+      }
+    });
+    return out.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : a.name < b.name ? -1 : 1; });
+  }
+  function duration(ms) {
+    if (ms === null) return '–';
+    var m = Math.round(ms / 6e4);
+    if (m < 60) return m + ' min';
+    if (m < 1440) return Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + m % 60 + ' min' : '');
+    var h = Math.round(m / 60);
+    return Math.floor(h / 24) + ' d' + (h % 24 ? ' ' + h % 24 + ' hr' : '');
+  }
+  return { STAGES: STAGES, LABELS: LABELS, DAY: DAY, median: median, reached: reached, setStage: setStage, summary: summary, reminders: reminders, duration: duration };
+})();
+if (typeof module !== 'undefined') module.exports = OpalKpi;
+
+/*
+ * CONCIERGE DESK: page builder, request tracker, reminders and KPIs.
+ * Everything is saved in this browser only (localStorage). Nothing is uploaded.
+ */
+(function () {
+  'use strict';
+  var C = OpalCore, K = OpalKpi, Cat = OpalCatalog, el = C.el;
+  var KEY = 'opal-desk-v1', PUBLIC = 'https://gumbo4curry.github.io/OpalFishingCharters/';
+  var main = document.getElementById('main'), dlg = document.getElementById('dlg');
+  var tab = 'today', draft = null, built = null, filter = { q: '', status: '' }, period = 30, storageOk = true;
+
+  // ---------- saved data ----------
+  function blank() { return { v: 1, settings: { name: 'Opal Sands Concierge', phone: Cat.deskPhone, text: '', email: '' }, guests: [], timer: null, backup: 0 }; }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      return raw ? tidy(JSON.parse(raw)) : blank();
+    } catch (e) { storageOk = false; return blank(); }
+  }
+  // Used for saved data and for imported backups, so a damaged file can't break the desk.
+  function tidy(s) {
+    if (!s || s.v !== 1 || !Array.isArray(s.guests)) throw new Error('Not a desk backup');
+    var out = blank(), set = s.settings || {};
+    out.settings = { name: String(set.name || '').slice(0, 60), phone: C.phone(set.phone) || Cat.deskPhone, text: C.phone(set.text), email: C.email(set.email) };
+    out.guests = s.guests.filter(function (g) { return g && /^[A-Z0-9]{6}$/.test(g.id) && g.t && typeof g.t.sent === 'number' && Cat.experience(g.exp) && K.LABELS[g.status]; });
+    out.timer = s.timer && typeof s.timer.start === 'number' ? s.timer : null;
+    out.backup = +s.backup || 0;
+    return out;
+  }
+  var state = load();
+  // Read again before every change: a guest's request opens in a second tab that shares this data.
+  function update(fn) {
+    var now = load(), previous = state;
+    if (!storageOk) now = previous;
+    fn(now);
+    try { localStorage.setItem(KEY, JSON.stringify(now)); state = now; }
+    catch (e) { toast("This couldn't be saved. Your browser may be blocking storage or out of space."); state = previous; return false; }
+    return true;
+  }
+  function find(s, id) { return s.guests.filter(function (g) { return g.id === id; })[0]; }
+  function change(id, fn) { return update(function (s) { var g = find(s, id); if (g) fn(g); }); }
+  window.addEventListener('storage', function (e) { if (e.key === KEY) { state = load(); if (tab !== 'new' && tab !== 'settings' && !dlg.open) render(); } });
+
+  // ---------- helpers ----------
+  var toastTimer;
+  function toast(t) { var n = document.getElementById('toast'); n.textContent = t; n.hidden = false; if (dlg.open) dlg.append(n); else document.body.append(n); clearTimeout(toastTimer); toastTimer = setTimeout(function () { n.hidden = true; }, 4500); }
+  function btn(text, fn, cls, more) { var p = { type: 'button', class: 'btn ' + (cls || ''), text: text, on: { click: fn } }; for (var k in more) p[k] = more[k]; return el('button', p); }
+  function f(label, input, help, full) { return el('label', { class: 'f' + (full ? ' full' : '') }, [el('span', { text: label }), input, help && el('small', { text: help })]); }
+  function select(props, items, value) { var s = el('select', props, items.map(function (i) { return el('option', { value: i[0], text: i[1] }); })); s.value = value; return s; }
+  function canReceive(s) { return !!(s.text || s.email); }
+  function copied(what) { return function (ok) { toast(ok ? what + ' copied.' : "That couldn't be copied. Select the text and copy it by hand."); }; }
+  function optOf(g, id) { return Cat.option(Cat.experience(g.exp), id); }
+  function plain(iso) { return iso ? C.formatDate(iso) : 'No date yet'; }
+
+  // ---------- links and messages ----------
+  function base() { return location.protocol === 'file:' ? PUBLIC : new URL('./', location.href.split('#')[0]).href; }
+  // Only what the page needs goes in the link. The last name and private notes stay on this device.
+  function link(g) {
+    var s = state.settings, o = { r: g.id, n: g.name, d: g.date, p: g.party, x: g.exp, o: g.opts, m: g.note, cn: s.name, cp: s.phone, ct: s.text, ce: s.email };
+    if (g.booking && (g.status === 'booked' || g.status === 'completed')) o.b = { o: g.booking.o, t: g.booking.t, c: g.booking.c };
+    for (var k in o) if (!o[k] || (Array.isArray(o[k]) && !o[k].length)) delete o[k];
+    return base() + '#g=' + C.encode(o);
+  }
+  function message(g) {
+    var e = Cat.experience(g.exp), when = g.date ? ' for ' + C.formatDate(g.date) : '', sign = '\n\nWarm regards,\n' + (state.settings.name || 'Opal Sands Concierge');
+    if (g.status === 'booked') return 'Hello ' + g.name + ',\n\nYou are confirmed with ' + optOf(g, g.booking.o).name + when + (g.booking.t ? ' at ' + C.formatTime(g.booking.t) : '') + '. Directions, the forecast, and what to bring are all here:\n' + link(g) + sign;
+    return 'Hello ' + g.name + ',\n\nI put together your ' + e.label.toLowerCase() + ' options' + when + '. Have a look, and tap the request button on your favorite:\n' + link(g) + sign;
+  }
+  function shareButtons(g) {
+    return el('div', { class: 'row' }, [
+      btn('Copy message', function () { C.copy(message(g)).then(copied('Message and link')); }),
+      btn('Copy link only', function () { C.copy(link(g)).then(copied('Link')); }, 'line'),
+      el('a', { class: 'btn line', href: 'mailto:?subject=' + encodeURIComponent('Your ' + Cat.experience(g.exp).label.toLowerCase() + ' at Clearwater Beach') + '&body=' + encodeURIComponent(message(g).replace(/\n/g, '\r\n')), text: 'Open in email' }),
+      el('a', { class: 'btn line', href: link(g), target: '_blank', rel: 'noopener', text: 'View page' })
+    ]);
+  }
+
+  // ---------- page builder ----------
+  function newDraft(g) {
+    return g ? { edit: g.id, name: g.name, last: g.last, date: g.date, party: g.party, exp: g.exp, opts: g.opts.slice(), note: g.note, start: Date.now() }
+      : { name: '', last: '', date: '', party: 2, exp: 'fishing', opts: null, note: '', ago: 0, start: Date.now() };
+  }
+  function viewNew() {
+    if (!draft) draft = newDraft();
+    var d = draft, exp = Cat.experience(d.exp), err = el('p', { class: 'err full', role: 'alert', hidden: true });
+    if (!d.opts) d.opts = exp.options.map(function (o) { return o.id; });
+    var weekday = el('small', { text: d.date ? C.formatDate(d.date) : 'The weekday is worked out for you.' });
+    var warn = el('div', { class: 'full' });
+    function checks() {
+      var big = exp.options.filter(function (o) { return d.opts.indexOf(o.id) >= 0 && o.max && d.party > o.max; });
+      warn.replaceChildren(big.length ? el('p', { class: 'small err', text: big.map(function (o) { return o.name + ' holds up to ' + o.max; }).join('. ') + '. Remove it or plan a second boat.' }) : '');
+    }
+    function set(k, num) { return { input: function (e) { d[k] = num ? +e.target.value : e.target.value; checks(); } }; }
+    var date = el('input', { type: 'date', min: C.today(), value: d.date, on: { input: function (e) { d.date = e.target.value; weekday.textContent = d.date && C.parseDate(d.date) ? C.formatDate(d.date) : 'The weekday is worked out for you.'; } } });
+
+    var form = el('form', { class: 'panel form', novalidate: true, on: { submit: submit } }, [
+      f('Guest name on the page', el('input', { value: d.name, maxlength: 60, autocomplete: 'off', on: set('name') }), 'As you would greet them: Taylor, or Ms. Lee'),
+      f('Last name or private note (optional)', el('input', { value: d.last, maxlength: 80, autocomplete: 'off', on: set('last') }), 'Stays on this device, never in the link'),
+      el('label', { class: 'f' }, [el('span', { text: 'Date' }), date, weekday]),
+      f('Party size', el('input', { type: 'number', min: 1, max: 99, inputmode: 'numeric', value: d.party, on: set('party', true) })),
+      f('Trip type', select({ on: { change: function (e) { d.exp = e.target.value; d.opts = null; render(); document.getElementById('tripType').focus(); } }, id: 'tripType' }, Cat.experiences.map(function (x) { return [x.id, x.label]; }), d.exp)),
+      d.edit ? el('span') : f('When did they ask?', select({ on: { change: function (e) { d.ago = +e.target.value; } } }, [[0, 'Just now'], [15, '15 minutes ago'], [60, '1 hour ago'], [240, '4 hours ago'], [1440, 'Yesterday']], d.ago), 'Used for your response-time KPI'),
+      el('fieldset', { class: 'full' }, [el('legend', { text: 'Options to include' })].concat(exp.options.map(function (o) {
+        return el('label', { class: 'pick' }, [
+          el('input', { type: 'checkbox', checked: d.opts.indexOf(o.id) >= 0, on: { change: function (e) { d.opts = exp.options.map(function (x) { return x.id; }).filter(function (id) { return id === o.id ? e.target.checked : d.opts.indexOf(id) >= 0; }); checks(); } } }),
+          el('span', { text: o.name }), o.verify && el('small', { text: 'Before you send: ' + o.verify })
+        ]);
+      }))),
+      f('Personal note (optional)', el('textarea', { rows: 3, maxlength: 400, value: d.note, on: set('note') }), 'Shown at the top of their page', true),
+      warn, err,
+      el('div', { class: 'row full' }, [el('button', { class: 'btn', type: 'submit', text: d.edit ? 'Save and update page' : 'Create page' }), d.edit && btn('Cancel', function () { draft = null; go('guests'); }, 'line')])
+    ]);
+    checks();
+
+    function submit(e) {
+      e.preventDefault();
+      var name = d.name.trim(), problem = !name ? 'Add the guest name.' : !C.parseDate(d.date) ? 'Choose a date.' : !d.edit && d.date < C.today() ? 'That date has passed. Choose a new one.' : !C.party(d.party) ? 'Party size should be between 1 and 99.' : !d.opts.length ? 'Include at least one option.' : '';
+      if (problem) { err.textContent = problem; err.hidden = false; return; }
+      var now = Date.now(), id = d.edit || C.newRef(), spent = Math.min(3600, Math.round((now - d.start) / 1000));
+      var ok = update(function (s) {
+        var g = d.edit ? find(s, id) : null;
+        if (!g) { g = { id: id, t: { asked: Math.min(d.start, now - d.ago * 6e4), sent: now }, status: 'sent', seconds: 0, done: {} }; s.guests.unshift(g); }
+        if (g.exp !== d.exp || g.date !== d.date) g.done = {};
+        if (g.exp !== d.exp && g.booking) { delete g.booking; delete g.operator; delete g.request; delete g.requestName; K.setStage(g, 'sent', now); }
+        g.name = name; g.last = d.last.trim(); g.date = d.date; g.party = C.party(d.party); g.exp = d.exp; g.opts = d.opts.slice(); g.note = d.note.trim(); g.seconds += spent;
+      });
+      if (!ok) return;
+      built = id; draft = null; render();
+      var r = document.getElementById('ready'); r.scrollIntoView({ block: 'nearest' }); r.focus();
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    }
+
+    var g = built && find(state, built);
+    var side = el('div', { class: 'panel ready', id: 'ready', tabindex: '-1' }, g ? [
+      el('h3', { text: g.name + "'s page is ready" }), el('p', { class: 'mute', text: plain(g.date) + ', ' + C.people(g.party, 'guest') }),
+      el('div', { class: 'linkbox', text: link(g) }), shareButtons(g),
+      el('p', { class: 'small mute', text: 'Anyone with this link can open the page, so send it only to the guest.' })
+    ] : [el('h3', { text: 'The finished page appears here' }), el('p', { class: 'mute', text: "You'll get a private link and a ready-to-send message. The guest is added to your tracker at the same time." })]);
+    return [el('div', { class: 'head' }, el('h2', { text: d.edit ? 'Edit guest page' : 'New guest page' })), contactNotice(), el('div', { class: 'build' }, [form, side])];
+  }
+  function contactNotice() {
+    return canReceive(state.settings) ? null : el('div', { class: 'notice' }, [el('p', { text: 'Add an email or text number so requests from guest pages reach you. Until then, guests can only call.' }), btn('Add contact details', function () { go('settings'); }, 'small')]);
+  }
+
+  // ---------- today ----------
+  function viewToday() {
+    var today = C.today(), all = K.reminders(state.guests, today, Date.now(), C.addDays), last = C.addDays(today, 7);
+    var now = all.filter(function (r) { return r.due <= today; }), next = all.filter(function (r) { return r.due > today && r.due <= last; });
+    function list(items) {
+      return el('ul', { class: 'tasks' }, items.map(function (r) {
+        var due = r.due < today ? 'Overdue' : r.due === today ? 'Today' : C.formatDate(r.due, 'short');
+        return el('li', {}, [
+          el('div', { class: 'what' }, [el('button', { type: 'button', class: 'name', text: r.name, on: { click: function () { openGuest(r.id); } } }), el('div', { text: r.text })]),
+          el('span', { class: 'due' + (r.due <= today ? ' now' : ''), text: due }),
+          btn('Done', function () { change(r.id, function (g) { g.done = g.done || {}; g.done[r.key] = true; }); render(); }, 'line small', { 'aria-label': 'Mark done: ' + r.text + ', ' + r.name })
+        ]);
+      }));
+    }
+    var parts = [el('div', { class: 'head' }, [el('h2', { text: C.formatDate(today) }), btn('New guest page', function () { draft = null; built = null; go('new'); })]), contactNotice(), backupNotice()];
+    if (!state.guests.length) return parts.concat(emptyState());
+    parts.push(now.length ? list(now) : el('div', { class: 'panel' }, el('p', { text: 'Nothing due right now.' })));
+    if (next.length) parts.push(el('div', { class: 'sect' }, [el('h3', { text: 'Coming up this week' }), list(next)]));
+    if (all.length) parts.push(el('div', { class: 'sect row' }, [btn('Add reminders to my calendar', function () { calendar(all); }, 'line'), el('span', { class: 'mute small', text: 'Downloads a calendar file with a 9:00 AM alert for each.' })]));
+    return parts;
+  }
+  function calendar(all) {
+    var today = C.today();
+    C.download('concierge-reminders.ics', C.ics(all.map(function (r) {
+      return { uid: r.id + '-' + r.key + '@opal-concierge', title: r.text + ' (' + r.name + ')', date: r.due < today ? today : r.due, time: '09:00', minutes: 15, alarms: [0] };
+    })), 'text/calendar');
+  }
+  function emptyState() {
+    return el('div', { class: 'panel empty' }, [el('h3', { text: 'No guests yet' }), el('p', { class: 'mute', text: 'Create a guest page to start tracking, or load made-up guests to see how everything works.' }),
+      el('div', { class: 'row' }, [btn('New guest page', function () { go('new'); }), btn('Load sample guests', samples, 'line')])]);
+  }
+  function backupNotice() {
+    var real = state.guests.filter(function (g) { return !g.sample; });
+    if (!real.length) return null;
+    var oldest = Math.min.apply(null, real.map(function (g) { return g.t.sent; }));
+    if (Date.now() - Math.max(state.backup, oldest) < 7 * K.DAY) return null;
+    return el('div', { class: 'notice' }, [el('p', { text: 'Your tracker lives only in this browser. Save a backup so you never lose it.' }), btn('Save backup', backup, 'small')]);
+  }
+
+  // ---------- guests ----------
+  function viewGuests() {
+    var body = el('div');
+    function draw() {
+      var q = filter.q.toLowerCase();
+      var rows = state.guests.filter(function (g) { return (!filter.status || g.status === filter.status) && (!q || (g.name + ' ' + (g.last || '') + ' ' + g.id).toLowerCase().indexOf(q) >= 0); });
+      body.replaceChildren(rows.length ? el('div', { class: 'tablewrap' }, el('table', {}, [
+        el('thead', {}, el('tr', {}, ['Guest', 'Trip', 'Date', 'Stage', ''].map(function (h) { return el('th', { scope: 'col', text: h }); }))),
+        el('tbody', {}, rows.map(function (g) {
+          return el('tr', {}, [
+            el('td', {}, [el('button', { type: 'button', class: 'name', text: g.name, on: { click: function () { openGuest(g.id); } } }), g.sample && el('span', { class: 'small mute', text: ' sample' })]),
+            el('td', { text: Cat.experience(g.exp).label + ', ' + g.party }), el('td', { text: g.date ? C.formatDate(g.date, 'short') : '' }),
+            el('td', {}, el('span', { class: 'tag ' + g.status, text: K.LABELS[g.status] })), el('td', {}, nextStep(g))
+          ]);
+        }))
+      ])) : el('div', { class: 'panel' }, el('p', { text: 'No guests match.' })));
+    }
+    if (!state.guests.length) return [el('div', { class: 'head' }, [el('h2', { text: 'Guests' }), btn('Paste a request', pasteRequest, 'line')]), emptyState()];
+    draw();
+    return [
+      el('div', { class: 'head' }, [el('h2', { text: 'Guests' }), el('div', { class: 'row' }, [btn('Paste a request', pasteRequest, 'line'), btn('Download spreadsheet', csv, 'line')])]),
+      el('div', { class: 'filters' }, [
+        el('input', { type: 'search', placeholder: 'Find a guest', 'aria-label': 'Find a guest', value: filter.q, on: { input: function (e) { filter.q = e.target.value; draw(); } } }),
+        select({ 'aria-label': 'Stage', on: { change: function (e) { filter.status = e.target.value; draw(); } } }, [['', 'All stages']].concat(Object.keys(K.LABELS).map(function (k) { return [k, K.LABELS[k]]; })), filter.status)
+      ]), body];
+  }
+  function nextStep(g) {
+    function to(s) { return function () { change(g.id, function (x) { K.setStage(x, s, Date.now()); }); render(); }; }
+    if (g.status === 'sent') return btn('Mark viewed', to('viewed'), 'line small');
+    if (g.status === 'viewed' || g.status === 'requested') return btn('Book', function () { openGuest(g.id, true); }, 'line small');
+    if (g.status === 'booked') return btn('Mark completed', to('completed'), 'line small');
+    return null;
+  }
+
+  function openGuest(id, toBooking) {
+    var g = find(state, id); if (!g) return;
+    var exp = Cat.experience(g.exp);
+    function redo() { render(); openGuest(id); }
+    var chosen = (g.booking && g.booking.o) || (g.request && g.request.o) || g.opts[0], req = g.request;
+    var opt = select({}, exp.options.map(function (o) { return [o.id, o.name]; }), chosen);
+    var reqSlot = req && optOf(g, req.o) && optOf(g, req.o).slots.filter(function (s) { return s.label === req.s; })[0];
+    var time = el('input', { type: 'time', value: g.booking ? g.booking.t : reqSlot && reqSlot.time || '' });
+    var conf = el('input', { maxlength: 40, value: g.booking ? g.booking.c : '' });
+    var isBooked = g.status === 'booked' || g.status === 'completed';
+    var ticking = state.timer && state.timer.id === id;
+    var bookForm = el('form', { class: 'form', on: { submit: function (e) {
+      e.preventDefault();
+      if (!change(id, function (x) { x.booking = { o: opt.value, t: C.validTime(time.value) ? time.value : '', c: conf.value.trim() }; x.operator = optOf(x, opt.value).operator; if (!isBooked) K.setStage(x, 'booked', Date.now()); })) return;
+      redo(); toast(isBooked ? 'Booking updated. Send the guest the new link.' : 'Booked. Their page is now a trip-day page, so send the new link.');
+    } } }, [f('Booked with', opt, '', true), f(exp.land ? 'Table time' : 'Departure time', time), f('Confirmation number (optional)', conf), el('div', { class: 'row full' }, el('button', { class: 'btn', type: 'submit', text: isBooked ? 'Update booking' : 'Mark as booked' }))]);
+
+    dlg.replaceChildren(el('div', { class: 'dl' }, [
+      el('div', { class: 'top' }, [el('div', {}, [el('h2', { id: 'dlgTitle', text: g.name }), el('p', { class: 'mute', text: [g.last, exp.label, plain(g.date), C.people(g.party, 'guest'), 'Ref ' + g.id].filter(Boolean).join(' · ') })]), btn('Close', function () { dlg.close(); }, 'line small')]),
+      req && el('section', {}, [el('h3', { text: 'Their request' }), el('p', { text: [(optOf(g, req.o) || {}).name, req.s, req.alt && 'Backup date: ' + C.formatDate(req.alt)].filter(Boolean).join(' · ') }), req.m && el('p', { text: '“' + req.m + '”' })]),
+      el('section', { id: 'bookSect' }, [el('h3', { text: 'Booking' }), bookForm]),
+      el('section', {}, [el('h3', { text: isBooked ? 'Trip-day page' : 'Guest page' }), shareButtons(g), el('div', { class: 'row' }, btn('Edit details', function () { dlg.close(); draft = newDraft(g); built = null; go('new'); }, 'line small'))]),
+      el('section', { class: 'form' }, [
+        f('Stage', select({ on: { change: function (e) {
+          var v = e.target.value;
+          if (v === 'booked' && !g.booking) { e.target.value = g.status; toast('Fill in the booking above first.'); opt.focus(); return; }
+          change(id, function (x) { K.setStage(x, v, Date.now()); }); redo();
+        } } }, Object.keys(K.LABELS).filter(function (k) { return k !== 'completed' || g.booking; }).map(function (k) { return [k, K.LABELS[k]]; }), g.status)),
+        el('div', { class: 'f' }, [el('span', { text: 'Time spent: ' + Math.round(g.seconds / 60) + ' min' }), el('div', { class: 'row' }, [
+          btn(ticking ? 'Stop timer' : 'Start timer', function () { update(function (s) { stopTimer(s); if (!ticking) s.timer = { id: id, start: Date.now() }; }); redo(); }, 'line small'),
+          btn('Add 5 min', function () { change(id, function (x) { x.seconds += 300; }); redo(); }, 'line small')])])
+      ]),
+      el('section', {}, el('div', { class: 'row' }, btn('Delete guest', function () { if (confirm('Delete ' + g.name + ' and their history from this device? This cannot be undone.')) { update(function (s) { s.guests = s.guests.filter(function (x) { return x.id !== id; }); if (s.timer && s.timer.id === id) s.timer = null; }); dlg.close(); render(); } }, 'danger small')))
+    ]));
+    if (!dlg.open) dlg.showModal();
+    if (toBooking) opt.focus();
+  }
+  function stopTimer(s) {
+    if (!s.timer) return;
+    var g = find(s, s.timer.id);
+    if (g) g.seconds += Math.min(7200, Math.max(0, Math.round((Date.now() - s.timer.start) / 1000)));
+    s.timer = null;
+  }
+
+  // ---------- guest requests ----------
+  function pasteRequest() {
+    var box = el('textarea', { rows: 6 }), err = el('p', { class: 'err', role: 'alert' });
+    dlg.replaceChildren(el('div', { class: 'dl' }, [el('div', { class: 'top' }, [el('h2', { id: 'dlgTitle', text: 'Paste a request' }), btn('Close', function () { dlg.close(); }, 'line small')]),
+      f('The whole message, including the link at the end', box), err,
+      el('div', { class: 'row' }, btn('Read request', function () {
+        var m = /#r=([A-Za-z0-9_-]+)/.exec(box.value), r = m && C.cleanRequest(C.decode(m[1]));
+        if (r) review(r); else err.textContent = 'No request link found. Paste the full message the guest sent.';
+      }))]));
+    if (!dlg.open) dlg.showModal();
+  }
+  function review(r) {
+    var exp = Cat.experience(r.x), o = Cat.option(exp, r.o), g = r.r && find(state, r.r);
+    if (!o || (!g && (!r.n || !r.d || !r.p))) { toast("This request link is incomplete, so it wasn't logged."); return; }
+    var settled = g && (g.status === 'booked' || g.status === 'completed');
+    dlg.replaceChildren(el('div', { class: 'dl' }, [
+      el('div', { class: 'top' }, [el('h2', { id: 'dlgTitle', text: 'New request from ' + (g ? g.name : r.n) }), btn('Close', function () { dlg.close(); }, 'line small')]),
+      el('p', { text: [o.name, r.d && C.formatDate(r.d), r.s, r.p && 'Party of ' + r.p].filter(Boolean).join(' · ') }),
+      r.alt && el('p', { text: 'Backup date: ' + C.formatDate(r.alt) }), r.m && el('p', { text: '“' + r.m + '”' }),
+      el('p', { class: 'mute', text: settled ? g.name + ' is already booked, so this will not replace the booking.' : g ? 'This matches ' + g.name + ' in your tracker.' : 'This guest is not in your tracker yet. Logging the request adds them.' }),
+      !settled && el('div', { class: 'row' }, btn('Log this request', function () {
+        var id = g ? g.id : r.r || C.newRef();
+        var ok = update(function (s) {
+          var x = find(s, id);
+          if (!x) { x = { id: id, name: r.n, last: '', date: r.d, party: r.p, exp: r.x, opts: exp.options.map(function (q) { return q.id; }), note: '', t: { sent: r.at }, status: 'sent', seconds: 0, done: {} }; s.guests.unshift(x); }
+          if (x.exp !== r.x) { x.exp = r.x; x.opts = exp.options.map(function (q) { return q.id; }); }
+          x.request = { o: r.o, s: r.s, alt: r.alt, m: r.m }; x.requestName = o.name;
+          delete x.t.requested; K.setStage(x, 'requested', Math.max(r.at, x.t.sent));
+        });
+        if (ok) { tab = 'guests'; render(); openGuest(id, true); }
+      }))
+    ]));
+    if (!dlg.open) dlg.showModal();
+  }
+  function readHash() {
+    var m = /^#r=([A-Za-z0-9_-]+)$/.exec(location.hash);
+    if (!m) return;
+    history.replaceState(null, '', location.pathname + location.search); // so a refresh doesn't log it twice
+    var r = C.cleanRequest(C.decode(m[1]));
+    if (r) review(r); else toast("This request link couldn't be read.");
+  }
+  window.addEventListener('hashchange', readHash);
+
+  // ---------- KPIs ----------
+  function viewKpis() {
+    var k = K.summary(state.guests, period ? Date.now() - period * K.DAY : 0);
+    function tile(label, value, help) { return el('div', { class: 'tile' }, [el('div', { class: 'k', text: label }), el('div', { class: 'v', text: value }), el('p', { text: help })]); }
+    function bars(items, none) {
+      var max = Math.max.apply(null, [1].concat(items.map(function (i) { return i.count; })));
+      return items.length ? el('div', { class: 'bars' }, items.map(function (i) {
+        return el('div', { class: 'b', title: i.label + ': ' + i.count }, [el('div', { text: i.label }), el('div', { class: 'track' }, [el('div', { class: 'fill', style: 'width:' + i.count / max * 82 + '%' }), el('span', { text: i.count })])]);
+      })) : el('p', { class: 'mute', style: 'margin-top:14px', text: none });
+    }
+    var parts = [el('div', { class: 'head' }, [el('h2', { text: 'KPIs' }), el('div', { class: 'row' }, [select({ 'aria-label': 'Period', style: 'width:auto', on: { change: function (e) { period = +e.target.value; render(); } } }, [[7, 'Last 7 days'], [30, 'Last 30 days'], [90, 'Last 90 days'], [0, 'All time']], period), btn('Download spreadsheet', csv, 'line')])])];
+    if (!state.guests.length) return parts.concat(emptyState());
+    if (state.guests.some(function (g) { return g.sample; })) parts.push(el('div', { class: 'notice' }, [el('p', { text: 'These numbers include made-up sample guests.' }), btn('Remove samples', clearSamples, 'small')]));
+    return parts.concat([
+      el('div', { class: 'tiles' }, [
+        tile('Conversion', k.conversion === null ? '–' : Math.round(k.conversion * 100) + '%', k.booked + ' booked of ' + k.sent + ' sent'),
+        tile('Pages sent', String(k.sent), 'In this period'),
+        tile('Response time', K.duration(k.reply), 'Guest asks to page sent, median'),
+        tile('Time to book', K.duration(k.confirm), 'Request to booked, median'),
+        tile('Your time per guest', k.minutes === null ? '–' : Math.max(1, Math.round(k.minutes)) + ' min', 'Builder time plus the timer, average')
+      ]),
+      el('div', { class: 'charts' }, [
+        el('div', { class: 'panel' }, [el('h3', { text: 'How far guests get' }), bars(k.funnel, '')]),
+        el('div', { class: 'panel' }, [el('h3', { text: 'Bookings by operator' }), bars(k.operators, 'No bookings in this period yet.')])
+      ])
+    ]);
+  }
+
+  // ---------- settings ----------
+  function viewSettings() {
+    var s = state.settings, err = el('p', { class: 'err full', role: 'alert' });
+    var name = el('input', { value: s.name, maxlength: 60 }), phone = el('input', { type: 'tel', value: s.phone ? C.fmtPhone(s.phone) : '' }), text = el('input', { type: 'tel', value: s.text ? C.fmtPhone(s.text) : '' }), email = el('input', { type: 'email', value: s.email });
+    function save(e) {
+      e.preventDefault(); err.textContent = '';
+      var owners = Cat.operatorPhones(), out = { name: name.value.trim(), phone: '', text: '', email: '' };
+      [[phone, 'phone'], [text, 'text']].forEach(function (p) {
+        if (!p[0].value.trim()) return;
+        var d = C.phone(p[0].value);
+        if (!d) err.textContent = 'Enter a 10-digit US phone number.';
+        else if (owners[d]) err.textContent = C.fmtPhone(d) + ' belongs to ' + owners[d] + '. Enter your own desk number.';
+        out[p[1]] = d;
+      });
+      if (email.value.trim() && !(out.email = C.email(email.value))) err.textContent = 'Check the email address.';
+      out.phone = out.phone || Cat.deskPhone;
+      if (err.textContent) return;
+      if (update(function (x) { x.settings = out; })) { render(); toast('Saved. New links will use these details. Send guests a fresh link if theirs is older.'); }
+    }
+    var file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, on: { change: restore } });
+    return [el('div', { class: 'head' }, el('h2', { text: 'Settings' })),
+      el('form', { class: 'panel form', novalidate: true, on: { submit: save } }, [
+        el('h3', { class: 'full', text: 'What guests see' }),
+        f('Signed by', name), f('Desk phone', phone, 'Used by the call button'), f('Requests by text (optional)', text, 'A number that can receive texts'), f('Requests by email', email, 'Where guest requests arrive'),
+        err, el('div', { class: 'full' }, el('button', { type: 'submit', class: 'btn', text: 'Save' }))]),
+      el('div', { class: 'panel sect ready' }, [el('h3', { text: 'Your data' }), el('p', { text: 'Guests are saved in this browser on this device, and nowhere else. Clearing browser data erases them, so keep a backup. Use the backup to move to another computer.' }),
+        el('div', { class: 'row' }, [btn('Save backup', backup), btn('Restore backup', function () { file.click(); }, 'line'), file, state.guests.some(function (g) { return g.sample; }) ? btn('Remove sample guests', clearSamples, 'line') : btn('Load sample guests', samples, 'line')])])];
+  }
+  function backup() {
+    update(function (s) { s.backup = Date.now(); });
+    C.download('concierge-desk-backup-' + C.today() + '.json', JSON.stringify(state, null, 1), 'application/json'); render();
+  }
+  function restore(e) {
+    var file = e.target.files[0]; if (!file) return;
+    file.text().then(function (t) {
+      var s = tidy(JSON.parse(t));
+      if (state.guests.length && !confirm('Replace the ' + state.guests.length + ' guests on this device with the ' + s.guests.length + ' in this backup?')) return;
+      if (update(function (x) { for (var k in s) x[k] = s[k]; })) { render(); toast(s.guests.length + ' guests restored.'); }
+    }).catch(function () { toast("That file isn't a desk backup."); });
+    e.target.value = '';
+  }
+  function csv() {
+    function cell(v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; } // the ' stops a spreadsheet from running text as a formula
+    function at(ms) { return ms ? new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York' }) : ''; }
+    var rows = [['Reference', 'Guest', 'Private note', 'Experience', 'Trip date', 'Party', 'Stage', 'Operator', 'Confirmation', 'Asked', 'Sent', 'Viewed', 'Requested', 'Booked', 'Completed', 'Minutes spent', 'Sample']];
+    state.guests.forEach(function (g) { rows.push([g.id, g.name, g.last, Cat.experience(g.exp).label, g.date, g.party, K.LABELS[g.status], g.operator, g.booking && g.booking.c, at(g.t.asked), at(g.t.sent), at(g.t.viewed), at(g.t.requested), at(g.t.booked), at(g.t.completed), Math.round(g.seconds / 60), g.sample ? 'yes' : '']); });
+    C.download('concierge-guests-' + C.today() + '.csv', '\ufeff' + rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n'), 'text/csv');
+  }
+
+  // ---------- made-up guests, for trying things out ----------
+  function samples() {
+    var now = Date.now(), H = 36e5, today = C.today();
+    // name, experience, party, days until trip, sent hours ago, reply min, stage, option, request->book hours, minutes spent
+    var rows = [
+      ['Avery', 'fishing', 3, 9, 3, 12, 'requested', 'happyhour', 0, 6], ['The Ellison family', 'dolphin', 5, 1, 50, 25, 'booked', 'littletoot', 1.5, 9],
+      ['Jordan', 'sunset', 2, 4, 30, 18, 'viewed', '', 0, 5], ['Priya', 'dining', 2, 2, 5, 9, 'sent', '', 0, 4],
+      ['Sam', 'hookcook', 4, 6, 74, 40, 'booked', 'wish-cook', 3, 14], ['Morgan', 'fishing', 6, -3, 200, 35, 'completed', 'hubbards', 2, 11],
+      ['Casey', 'sunset', 2, -8, 320, 15, 'completed', 'schooner', 1, 7], ['Riley', 'fishing', 2, -12, 430, 22, 'closed', '', 0, 6]
+    ];
+    update(function (s) {
+      rows.forEach(function (r) {
+        var sent = now - r[4] * H, o = r[7] && Cat.option(Cat.experience(r[1]), r[7]);
+        var g = { id: C.newRef(), name: r[0], last: '', date: C.addDays(today, r[3]), party: r[2], exp: r[1], opts: Cat.experience(r[1]).options.map(function (x) { return x.id; }), note: '', t: { asked: sent - r[5] * 6e4, sent: sent }, status: 'sent', seconds: r[9] * 60, done: {}, sample: true };
+        if (r[6] !== 'sent') g.t.viewed = sent + H;
+        if (o) { g.t.requested = sent + 1.5 * H; g.request = { o: o.id, s: o.slots[0].label, alt: '', m: '' }; g.requestName = o.name; }
+        if (r[6] === 'booked' || r[6] === 'completed') { g.t.booked = g.t.requested + r[8] * H; g.booking = { o: o.id, t: o.slots[0].time || (r[1] === 'sunset' ? '16:30' : '08:00'), c: 'SAMPLE' }; g.operator = o.operator; }
+        if (r[6] === 'completed') g.t.completed = now - 24 * H;
+        if (r[6] === 'closed') g.t.closed = now - 24 * H;
+        g.status = r[6]; s.guests.push(g);
+      });
+    });
+    render(); toast('Sample guests loaded. None of them are real.');
+  }
+  function clearSamples() { update(function (s) { s.guests = s.guests.filter(function (g) { return !g.sample; }); }); render(); }
+
+  // ---------- navigation ----------
+  var views = { today: viewToday, new: viewNew, guests: viewGuests, kpis: viewKpis, settings: viewSettings };
+  function go(t) { tab = t; render(); window.scrollTo(0, 0); }
+  function render() {
+    document.querySelectorAll('#nav button').forEach(function (b) { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    main.replaceChildren.apply(main, views[tab]().filter(Boolean));
+  }
+  document.getElementById('nav').addEventListener('click', function (e) {
+    var t = e.target.dataset.tab; if (!t) return;
+    if (t === 'new' && tab !== 'new') { draft = null; built = null; }
+    go(t);
+  });
+  render();
+  if (!storageOk) toast("Saved guests couldn't be read. Don't add new ones yet: restore a backup from Settings.");
+  readHash();
+})();
+</script>
+<!-- DESK TOOL END -->
+</body>
+</html>
